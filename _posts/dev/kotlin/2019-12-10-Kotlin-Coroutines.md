@@ -8,11 +8,13 @@ tags: [dev, software, apps, android, kotlin]
 featured: false
 ---
 
+_Note: Written in late 2019 during our Android migration at Blacklane. The core coroutine model still holds, though parts of `kotlinx-coroutines-test` (such as `runBlockingTest`) have since been replaced by newer APIs like `runTest`._
+
 ## Introduction
 
-A few months ago in a galaxy far, far away... we had a team discussion about trying out Kotlin Coroutines in one of our Android projects at [Blacklane](https://www.blacklane.com/en/). As usual, there are lots of pros and cons when considering a library, technology, tech stack, architecture approach, etc. Specifically for us, but probably also similarly to your situation, our codebase is heavily dependent on ReactiveX -- especially the network layer -- and having so many ReactiveX constructs everywhere has become a big concern. Recently, a decision has been made: we obliged ourselves to invest a serious amount of time and research Kotlin Coroutines. I did a bunch of experiments with Coroutines on my own since then, and this post is about my journey into Coroutines, some results of my research, what I learned, some other random thoughts -- and finally, where to go next if you wish to follow the same path.
+A few months ago, our Android team at [Blacklane](https://www.blacklane.com/en/) started evaluating Kotlin Coroutines for one of our apps. Like any architectural shift, it came with real trade-offs. Our codebase relied heavily on ReactiveX, especially in the network layer, and the sheer surface area of ReactiveX constructs across the project had become a growing maintenance concern. We decided to invest proper time into researching Coroutines, and I ran a series of experiments to see how they held up in practice. This post covers what I learned, how the core building blocks fit together, and where to go next if you're considering a similar migration.
 
-So, we're using ReactiveX **a lot**. In our JVM code, that's RxJava + RxKotlin. What's wrong with that? Is there something wrong at all? Do we really need *yet another* approach to "async programming"? Well, according to JetBrains, **yes**.
+We used ReactiveX **a lot** (specifically RxJava and RxKotlin on the JVM). So the fair question was: what's actually wrong with that, and do we really need *another* concurrency model? According to JetBrains, **yes**.
 
 **Disclaimer**. I'm going to try and be unbiased here. I'm not saying that Coroutines are directly comparable to ReactiveX because they technically do different things (except for `Flow` and `Channel` extensions). Also, I'm not saying that either approach is **better** at doing network requests and request post-processing. It just happens that we have all of our Android "async" code wrapped in ReactiveX constructs at the moment, and this is probably the most common use-case to observe and "convert" to Coroutines. Therefore, most of my examples are from Android's presentation or network layers, and the related use-cases.
 
@@ -31,17 +33,17 @@ In the old days of Android, in order to process long-running operations (like ne
 
 AsyncTasks are difficult to maintain due to frequent context destruction, and it's very easy to forget about [the cost of SAMs](https://jakewharton.com/exploring-java-hidden-costs/), memory leaks, parallelization, etc. AsyncTasks are also not easy to cancel/stop in a thread-safe way.
 
-Similar issues arise from using Loaders, although there we had a bit of improvement in terms of cancelation and memory management. But they were still context-bound.
+Similar issues arise from using Loaders, although there we had a bit of improvement in terms of cancellation and memory management. But they were still context-bound.
 
-Plain old (good old?) threads are considered heavy-weight in mobile operating systems, thus we always prefer to create as little of them as possible (2 per CPU at most). To work around the low-CPU and low-memory issues, we used thread pools. Thread pools usually need to be managed manually.
+Plain old threads are considered heavy-weight in mobile operating systems, so we generally try to create as few of them as possible (2 per CPU at most). To work around the low-CPU and low-memory constraints, we used thread pools, which usually have to be managed manually.
 
 The most popular callback approaches (not all though) tend to cause what is known as "[callback hell](https://stackoverflow.com/questions/25098066/what-is-callback-hell-and-how-and-why-does-rx-solve-it)". This problem is especially apparent in legacy and native SDKs. Often, callback-based SDKs just lead to a poor client implementation due to having poorly designed APIs in the first place. Maintenance of client usages becomes more complex when refactoring the SDK.
 
 Using Android's loopers is prone to causing memory leaks, and is also cumbersome. Task cancellation using loopers is not straightforward and also requires thread and runner management.
 
-Using Android services... well, they are slow to start compared to the approaches above, they usually require attaching and detaching mechanisms, they unnecessarily stay alive for longer (and drain battery from the background), and they have lots of access restrictions (no access to user interface). Having seen a lot of different codebases, it seems to me that most of the service abuse occurs when services are used for processing one-off tasks or for app state management. This is quite frequent in teams who are new to Android and are not used to Android's stateless nature... I guess the learning curve is not so flat.
+Android services are slow to start compared to the approaches above, usually require explicit bind/unbind lifecycle management, can stay alive longer than necessary (draining battery in the background), and have strict access restrictions (no direct UI access). Across the codebases I've seen, most service misuse happens when teams use them for one-off tasks or app state management, which is a common trap when adjusting to Android's lifecycle model.
 
-And finally, I don't want to forget one big thing: the headache that comes from building your own "async" framework, creating something completely thread-safe, yet performant... and then trying to cover that multi-threaded behavior with tests. Trust me, I've done it, you don't want it.
+Finally, there's the cost of building your own concurrency abstraction: making it genuinely thread-safe and performant, and then trying to test that multi-threaded behavior reliably. I've built one before; it's rarely worth the maintenance burden.
 
 ##### But, what do we want?
 
@@ -52,7 +54,7 @@ Let's start with this: we definitely don't want too many possibilities for makin
 *Project logo*
 {: refdef}
 
-As you probably know, [ReactiveX](https://github.com/ReactiveX) is a collection of mature open-source streaming libraries, allowing the users to shoot events into different types of streams, modify the resulting streams' behavior, and finally react to those modified events in a single place using the straight-forward callbacks. What is very interesting with ReactiveX is that it provides fine control over event execution threads (at least for RxJava it does), which allows the user to effortlessly switch between different threads or thread pools. Easy thread switching is something we've been using (and abusing) for years on Android... having it was really handy for processing network requests.
+[ReactiveX](https://github.com/ReactiveX) is a mature family of open-source reactive streaming libraries that let you push events into streams, transform them, and handle the results in one place through straightforward callbacks. One of its biggest strengths (at least in RxJava) is fine-grained control over execution threads, making it easy to switch between threads or thread pools. On Android, we've used (and sometimes overused) that capability for years, especially for network requests.
 
 Here's a simple example of what ReactiveX network fetch looks like:
 
@@ -65,13 +67,13 @@ ReactiveX works. Why change that, right?
 
 ## Enter: Kotlin Coroutines
 
-We can surely agree on a couple of things -- ReactiveX is a huge package to include in your codebase (although slimmer with ProGuard/D8), it has a really steep learning curve, and we abuse and misuse it in many ways due to its many, many features. On the other hand, Kotlin's Coroutines come in a slim package by default, syntax support is built-in, and they make your asyncronous code look synchronous (which helps with code readability). Or, at least, that's what JetBrains wants us to think.
+ReactiveX comes with clear trade-offs: it's a large dependency (even after shrinking with ProGuard/D8), carries a steep learning curve, and its broad API surface makes it easy to misuse. Kotlin Coroutines, by contrast, ship with a much smaller footprint, first-class language syntax, and sequential-looking code for asynchronous work. At least, that's the pitch from JetBrains.
 
-How far is their marketing pitch from the truth?
+How well does that pitch hold up in practice?
 
 ##### The basics
 
-In simplest terms, a Coroutine is a **runnable task**, a block of code that will be recognized by the Kotlin's compiler as a Coroutine, and either be immediately executed or scheduled for a later execution. Despite the overwhelming number of comparisons to threads, Coroutines **are not** threads. Coroutines do run on Threads though, in well-organized thread-local event loops. The process of scheduling Coroutines for execution or switching threads while executing is called "dispatching".
+In simplest terms, a Coroutine is a **runnable task**: a block of code recognized by the Kotlin compiler that can execute immediately or be scheduled for later execution. Despite frequent comparisons, Coroutines **are not** threads. They run *on* threads, managed by structured event loops and dispatchers. Scheduling a Coroutine or switching which thread it executes on is called "dispatching".
 
 Here's a sample of what that same code snippet from above looks like with Coroutines (the `launch` lambda is basically a Coroutine block):
 
@@ -87,28 +89,28 @@ Looking back at that piece of code, one could argue that this approach is better
   1. This code snippet is actually **not** copy-paste-ready. To be able to run Coroutine blocks and switch threads using this framework, you need to set up a Coroutine environment around your Coroutine block. This is often misleading in online tutorials and marketing materials.
 
   1. Other than the environment setup, you also need to include an [additional core package](https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-core) (very small) to be able to fully utilize the dispatching functions and new Coroutine builders.
-  
+
   1. For Android, you'll need a [tiny Android package](https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-android) to be able to use Android's `Main` looper as a Coroutine dispatcher.
 
 ## Coroutine Environment
 
 Unlike threads, Coroutines can't just start from anywhere. They need to run in a very special environment that contains all of the necessary information about each Coroutine running inside of it, for example: which threads Coroutines run on, how they complete, how they cancel, whether some Coroutine blocks failed or not, and so on.
 
-If you want to force a Coroutine to run in-place -- outside of that kind of "environment" -- you can use the `runBlocking` function to synchronously execute the Coroutine task on the current thread.
+If you want to force a Coroutine to run in-place, outside of that kind of environment, you can use `runBlocking` to synchronously execute the Coroutine task on the current thread.
 
 {:refdef: style="text-align: center;"}
 ![Running In Place](/images/posts/coroutines-run-blocking.png)
 *Running in-place*
 {: refdef}
 
-Now, let's see how to launch Coroutines from a proper environment. I'll try to simplify what the most important components of the environment stand for.
+Now, let's see how to launch Coroutines from a proper environment. Here are the core components:
 
-  - `Element` -- Specifies rules about the environment like on which threads to schedule Coroutines, how to cancel running Coroutines, how to handle Coroutine exceptions, etc. Elements basically store "rules" of the environment, but can also contain meta-information about it, or even an controller for managing running Coroutines (called a `Job`).  The meta-information about running Coroutines can be things like "name" or "label" or similar things your coroutines might need.
-  - `CoroutineContext`: A collection of one or more `Element`s. Basically, it's a bunch of environment constraints and rules stored together. Every individual `Element` is also a `CoroutineContext` itself (very clever), so we are allowed to use the `+` (`plus`) operator function to add different Elements together and thus form the final `CoroutineContext`
-  - `CoroutineScope`: The more technical name for the environment that's ready to launch Coroutines. Its main job is to hold the `CoroutineContext` (environment's set of rules) and make it easily accessible using the `coroutineContext` property.
-  - **Coroutine Builders**: Helper functions that allow easy launching of Coroutines. Most Coroutine builders are extension functions on the Scope (and not the Context). Most people use terms "Scope" and "Context" interchangeably because the two are tightly coupled
+  - `Element`: Specifies rules for the environment, such as which threads schedule Coroutines, how cancellation works, and how exceptions are handled. Elements can also hold metadata (such as a `CoroutineName`) or a controller for managing running Coroutines (called a `Job`).
+  - `CoroutineContext`: A collection of one or more `Element`s holding the environment's constraints and rules. Every individual `Element` is itself a `CoroutineContext`, which lets you combine Elements with the `+` (`plus`) operator to compose a final `CoroutineContext`.
+  - `CoroutineScope`: The formal name for the environment that launches Coroutines. Its main responsibility is holding a `CoroutineContext` and exposing it through the `coroutineContext` property.
+  - **Coroutine Builders**: Helper functions for launching Coroutines. Most builders are extension functions on `CoroutineScope` rather than `CoroutineContext`, though people often use "Scope" and "Context" loosely because the two are tightly coupled.
 
-Bonus fun fact: the `CoroutineContext` keeps all of its Elements in a structure similar to a map. If needed, you can access these environment "rules" (Elements) using the built-in map keys, e.g. `Job`, `CoroutineName`, etc. 
+Internally, `CoroutineContext` stores its Elements in a map-like structure, so you can look up individual Elements using built-in keys such as `Job` or `CoroutineName`.
 
 ##### Changing the Context
 
@@ -121,7 +123,7 @@ Let's look at this example again.
 *Pay attention to **withContext***
 {: refdef}
 
-And there's more. Launching new Coroutines from that same Scope allows specifing additional or new "rules" (Elements) inline. Coroutine builder functions such as `withContext` allow you to override the Elements already set in the root Scope. So, for example, you can decide to only replace the thread into which the new Coroutine is going to launch. The Coroutine builder function will then smartly **merge** the root Context with the provided new Elements -- forming a **new Context** for your new Coroutine.
+Launching new Coroutines from that same Scope also lets you specify additional or replacement Elements inline. Functions such as `withContext` allow you to override Elements already defined in the root Scope (for example, swapping only the dispatcher for the new block). The builder then **merges** the root Context with the new Elements, forming a **new Context** for that Coroutine.
 
 Let's take another look.
 
@@ -130,7 +132,7 @@ Let's take another look.
 *Pay attention to **withContext***
 {: refdef}
 
-Having this override feature is why you can simply "switch Context" using only one argument in `withContext(IO)`. The function will pull the rest from the root Context. `IO` there is an Element that provides dispatching information, i.e. tells the Context to launch Coroutines in the **IO thread pool**. It doesn't have to be only `IO` though. You can specify multiple new "rules" (Elements) by simply using the `+` operator between them -- because, as mentioned before, all Elements are sub-types of `CoroutineContext`, making it easy for builders to merge and create new Contexts.
+This override mechanism is why you can switch contexts with a single argument in `withContext(IO)`. The rest of the configuration is inherited from the root Context. Here, `IO` is a dispatcher Element telling the Context to run work on the **IO thread pool**. You can also override multiple Elements at once by combining them with `+`, since every Element is a `CoroutineContext` subtype that builders know how to merge.
 
 Therefore, the Scopes are structured in a hierarchy. Relationships inside the Coroutine-aware environments look something like this:
 
@@ -150,7 +152,7 @@ Here is a very simple example of a parent Coroutine creating a child Coroutine:
 *Parent and Child Coroutines*
 {: refdef}
 
-Similarly to most functions, a Coroutine can have two outcomes -- success and failure. Success is the path that returns a value or completes without exceptions, and failure is the path that throws an exception and doesn't return a value. Let's observe the failure path.
+Similarly to most functions, a Coroutine has two outcomes: success and failure. Success is the path that returns a value or completes without exceptions, and failure is the path that throws an exception and doesn't return a value. Let's observe the failure path.
 
 After a parent Coroutine creates a child Coroutine, their Scopes are bound together. We observe two types of failure:
 
@@ -162,7 +164,7 @@ After a parent Coroutine creates a child Coroutine, their Scopes are bound toget
 
 
 **Child Coroutine fails** (throws an exception)
-  
+
   - Failed child Coroutine is canceled
   - No more coroutines can launch from the child
   - Parent is canceled (unexpected?)
@@ -178,10 +180,10 @@ Any Coroutine created using the `launch` function will immediately return its `J
 *Parent and Child Coroutines*
 {: refdef}
 
-In the same scenario as above, if a parent Coroutine is creating a child Coroutine, we can observe two types of cancelation:
+In the same scenario as above, if a parent Coroutine is creating a child Coroutine, we can observe two types of cancellation:
 
 **Parent Job is canceled**
-  
+
   - All child Coroutines are canceled
   - Parent becomes 'canceled'
   - No more Coroutines can launch from the parent
@@ -193,25 +195,25 @@ In the same scenario as above, if a parent Coroutine is creating a child Corouti
   - No more Coroutines can launch from the child
   - Parent is **not** canceled and can launch new Coroutines
 
-**Important to note**. I thought that a failing child wouldn't also fail the parent... but that's what happens by default. Luckily, this behavior is easily changed.
+**Important to note**. I initially expected a failing child to leave its parent intact, but propagating failure upward is the default behavior. Fortunately, it is straightforward to change.
 
 ##### Supervisor Jobs
 
-When setting up your Scope and Context, you'll usually manually create a `Job` Element to be able to cancel the Coroutines launched from that Context's Scope. And here comes the trick. Instead of using the default `Job` type for your root Scope, you should use a `SupervisorJob`. With this special type of `Job`, your parent **will not** get canceled when any of the child Coroutines fail (throw an exception). Additionally, you will be able to use the `SupervisorJob` to cancel all of the child Jobs without canceling the parent itself. That's done using the `SupervisorJob::cancelChildren()` function.
+When setting up your Scope and Context, you'll usually create a `Job` Element manually so you can cancel Coroutines launched from that Scope. Instead of using the default `Job` for your root Scope, you can use a `SupervisorJob`. With a `SupervisorJob`, the parent **will not** get canceled when a child Coroutine fails. You can also cancel all child Jobs without canceling the parent itself by calling `SupervisorJob::cancelChildren()`.
 
-This way, you can have a "supervisor" parent to all of your child Coroutines within a Scope. The parent then "survives" all child failures and cancelations. A supervisor parent only fails when an exception is thrown directly from the parent. Supervisor parent only becomes canceled if you explicitly call `Job::cancel()` on it, while `SupervisorJob::cancelChildren()` is additional functionality.
+This gives you a supervising parent for all child Coroutines within a Scope: the parent survives child failures and cancellations. A supervisor parent only fails if an exception is thrown directly from the parent itself, and only becomes canceled if you explicitly call `Job::cancel()` on it.
 
 ## Suspending Execution
 
-Plain old threads can, of course, block execution. Due to how Coroutines framework arranges its running jobs, "suspending" in the Coroutine world means something like "stop the current Coroutine here, and try to run other Coroutines that are not suspended". It's more of a "pause" than a "block". Therefore, if you have a lot of running jobs, and some of them get "suspended" mid-way, it doesn't mean that everything stops or blocks until the suspended jobs complete -- in fact, it means that (based on the number of threads available to Coroutines) other jobs might start running in place of the suspended ones.
+Plain old threads can, of course, block execution. Because of how the Coroutines framework schedules running jobs, "suspending" in the Coroutine world means pausing the current Coroutine at a suspension point and letting other ready Coroutines use the thread. It is more of a pause than a block. If many jobs are running and several suspend mid-way, execution doesn't stall until they finish; other jobs can run on the available threads in the meantime.
 
-Let's imagine an example.
+Let's look at an example.
 
-Normally, calling `launch` will only give you a `Job` reference. It won't carry any result value with it. To block further execution and force the given Job to complete before the Coroutine continues, you can call `join()` on the Job. This will make your current Coroutine "suspend" and wait for the jonied Job to complete.
+Normally, calling `launch` only gives you a `Job` reference and carries no return value. To pause execution and wait for that Job to complete before continuing, you can call `join()` on it. This suspends the current Coroutine until the joined Job finishes.
 
 ##### Coroutines carrying value
 
-In case you need a real value as a result of a Coroutine (remember: `launch` won't give you one), you can use `withContext()` or `async()` Coroutine builders. Using `async()` is very convenient for decomposition of work and parallelization, because it returns a `Defferred` type of Job (similar to a [Future](https://www.baeldung.com/java-future)) on which you can call `await()`. Calling `Defferred::await()` behaves similarly to `Job::join()`, it "suspends" the current Coroutine and waits for the result to come. Kotlin's `withContext()` is a special case (a suspending function), so there is no way to call `join()` or `await()` on it -- instead, it is marked as a suspension point for the compiler using the `suspend` keyword.
+If you need a result value from a Coroutine (since `launch` won't return one), you can use `withContext()` or `async()`. Using `async()` is convenient for decomposing and parallelizing work because it returns a `Deferred` Job (similar to a [Future](https://www.baeldung.com/java-future)) on which you can call `await()`. Calling `Deferred::await()` behaves like `Job::join()`, suspending the current Coroutine until the result is ready. Kotlin's `withContext()` is a suspending function rather than a builder returning a handle, so there is no `join()` or `await()` to call; instead, it is marked directly as a suspension point with the `suspend` keyword.
 
 ##### Suspend keyword
 
@@ -220,7 +222,7 @@ Declaring a function `suspend fun` will instruct the compiler that the code in y
 There are 2 interesting consequences to this rule:
 
   1. A `suspend` function can only be invoked from another Coroutine, because only Coroutines know how to "suspend" (vs. "block")
-  
+
   2. A `suspend` function's body always has access to the `CoroutineScope` that is running it, again, because only Coroutines know how to "suspend", and Coroutines only run in Scopes. This is important because you will be able to access your Job's `isActive` property directly from your `suspend` function. In case of `isActive` being `false`, you should stop working immediately, assuming that your host Coroutine has either failed or was canceled.
 
 ##### Under the hood
@@ -247,7 +249,7 @@ Under the hood, this kind of behavior is achieved at compile-time, by adding an 
 
 Having in mind the hierarchical nature of Kotlin Coroutines, dispatching capabilities, and other `CoroutineContext` features, you can construct a smart Coroutine environment (Scope) with sensible defaults that work on any platform. Coming from the Android project most recently, I'll be able to give you examples from the Android side of things... but it's really very similar even if you're working for desktops or backend services ([see: Ktor](https://ktor.io) for native Coroutine support).
 
-As a good rule of thumb, try **not to** enforce threads/dispatchers/schedulers in repository layers -- this takes away control from the caller and makes testing more difficult. You could still do this, but my examples will assume that repositories don't have any runtime awareness.
+As a good rule of thumb, try **not to** enforce threads, dispatchers, or schedulers inside repository layers: doing so takes control away from the caller and makes testing harder. You still can, but my examples assume that repositories stay agnostic of threading.
 
 Alright, so we know that a `CoroutineContext` is constructed out of one or several Context `Elements` (rules or meta-information). It is an essential part of the Scope. Let's look at how this would work in a Presenter component.
 
@@ -274,7 +276,7 @@ Of course, you can create a `CoroutineScope` in any class. In these examples, it
 
 ##### A real use-case
 
-You might remember that all Context Elements are stored in a map-like structure. When launching new Coroutines, the child Context is a merge between the parent and the newly provided Context Elements. This behavior allows us to keep all of these defaults in the root scope, forcing inheritance for child Coroutines. Easy!
+Because Context Elements live in a map-like structure, launching a child Coroutine merges the parent Context with any newly provided Elements. That lets us define these defaults once in the root Scope and inherit them consistently across child Coroutines.
 
 For getting off the Main thread, we would be able to use `withContext` and replace only the dispatcher for those heavy tasks. In other cases, we could replace only the exception handler to intercept errors and handle them in a special way.
 
@@ -307,43 +309,41 @@ Then, in case you want to handle only sub-Scope's errors:
 *Overriding a sub-scope's exception handler*
 {: refdef}
 
-Another example -- if you want to override more than one thing from the new Context (remember that trick?): 
+Another example, overriding both the dispatcher and the exception handler in the new Context:
 
 {:refdef: style="text-align: center;"}
 ![Sub-Scope Handler Replacement](/images/posts/coroutines-override-thread-handler.png)
 *Overriding threads and exception handler*
 {: refdef}
 
-Having no exception handler anywhere will crash your app. 🙂
+Having no exception handler anywhere will crash your app.
 
 ## Testing
 
-You might be misguided by the shortness of this section... it's not that I believe that testing is not important, but testing Coroutines actually turned out to be quite straight-forward for us.
+Don't be misled by the brevity of this section. Testing matters, and testing Coroutines turned out to be fairly straightforward for us.
 
-Once we replaced all of our dispatchers for tests with `Unconfined` dispatcher, and wrapped our tests in a `runBlocking` (or `runBlockingTest`) builders -- Mockito, BDD plugins, Hamcrest and its matchers, and all of the other test-related stuff worked the same way as before.
+Once we replaced our test dispatchers with `Dispatchers.Unconfined` and wrapped our tests in `runBlocking` (or `runBlockingTest`), Mockito, BDD helpers, Hamcrest matchers, and the rest of our test setup worked just as before.
 
-On a side-note, people are praising MockK for its Coroutine support, but I was happy with how Mockito worked and didn't have any issues... so I haven't tried MockK yet (especially after [this PR](https://github.com/mockito/mockito/pull/1032)).
+As a side note, many people praise MockK for its Coroutine support, but Mockito worked without issues for us (especially after [this PR](https://github.com/mockito/mockito/pull/1032)), so I haven't needed to switch.
 
 If you want to learn more about testing Coroutines, you can check out [this Google I/O talk](https://www.youtube.com/watch?v=BOHK_w09pVA) or [this thread](https://discuss.kotlinlang.org/t/unit-testing-coroutines/6453) on KotlinLang.
 
 ## Closing comments
 
-Was this journey into Coroutines valuable? **Yes!** Every lesson is valuable. But it was also fun to see and try something different.
+Was this exploration of Coroutines valuable? **Yes.** Every experiment teaches you something, and it was worthwhile to work through a genuinely different concurrency model.
 
-Are we migrating all of our layers to Coroutines? Yes, slowly. Retrofit supports Coroutines now out of the box, and you can easily convert simple calls from ReactiveX to Coroutines using [this official conversion package](https://github.com/Kotlin/kotlinx.coroutines/tree/master/reactive). Using that, you can migrate gradually, test and verify critical behavior.
+Are we migrating all of our layers to Coroutines? Yes, gradually. Retrofit supports Coroutines out of the box, and you can bridge simple ReactiveX calls using [the official conversion package](https://github.com/Kotlin/kotlinx.coroutines/tree/master/reactive), which lets you migrate incrementally while verifying critical behavior with tests.
 
-**Update: our migration took a developer-month to complete, on the guest app and the 21 different screens we have.**
+**Update: our migration took a developer-month to complete across the guest app and its 21 screens.**
 
 ##### Personal thoughts
 
-All things considered, it's not that difficult to start. I do think that there is no strong reason to _have to switch_ right now, especially if you have other priorities. It felt kind of weird in the beginning without having to call "subscribe" on chains... or without having to provide callbacks for success/failure. After a couple of tests and experiments (and a bunch of consistently successful Unit tests), you build confidence and things become more natural.
+All things considered, getting started is approachable, though there is no reason to *force* a migration if your team has higher priorities. It felt unfamiliar at first not calling `subscribe` on chains or wiring explicit success and failure callbacks. After a few focused experiments backed by solid unit tests, the model clicks and starts to feel natural.
 
-Sadly, the online resources I found so far were super confusing... that's why we have this long introduction in the first place. If you decide to try out Coroutines, good luck and I hope this post helped!
+Many of the resources I found online at the time were harder to follow than they needed to be, which is why I put together this guide. If you decide to try Coroutines, I hope it gives you a clearer starting point.
 
 ##### More resources
 
-There's more!
+I put together [a sample project](https://github.com/milosmns/talk-rx-coroutines-errors) that exercises Coroutines across different error-handling scenarios, if you want to explore the edge cases in code.
 
-I created [a sample project](https://github.com/milosmns/talk-rx-coroutines-errors) that tests behavior of different situations with Coroutines. If you're interested in seeing some weird stuff, go check it out. 
-
-I can also recommend [this talk](https://www.youtube.com/watch?v=_hfBv0a09Jc) by the Coroutines author (although I find him really confusing to listen to). Maybe his blog posts such as [structured concurrency](https://medium.com/@elizarov/structured-concurrency-722d765aa952), [context and scope](https://medium.com/@elizarov/coroutine-context-and-scope-c8b255d59055) or [blocking vs. suspension](https://medium.com/@elizarov/blocking-threads-suspending-coroutines-d33e11bf4761) are easier to understand. 😬
+I also recommend [this talk](https://www.youtube.com/watch?v=_hfBv0a09Jc) by the Coroutines author, though I personally found his written posts on [structured concurrency](https://medium.com/@elizarov/structured-concurrency-722d765aa952), [context and scope](https://medium.com/@elizarov/coroutine-context-and-scope-c8b255d59055), and [blocking vs. suspension](https://medium.com/@elizarov/blocking-threads-suspending-coroutines-d33e11bf4761) easier to follow.

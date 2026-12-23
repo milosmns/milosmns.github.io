@@ -8,6 +8,8 @@ tags: [dev, software, apps, android, kotlin]
 featured: false
 ---
 
+_Note: Written in late 2016 around Kotlin 1.0, before Google announced official Android support. Kept as a snapshot of adopting Kotlin early on the JVM._
+
 ### Where I'm coming from
 
 If you’re an Android developer today, you’re probably doing something like this:
@@ -16,22 +18,20 @@ If you’re an Android developer today, you’re probably doing something like t
   1. Create a Java file for your activity, like `MyActivity.java`
   1. Declare the activity in your `AndroidManifest.xml`
 
-Right? But there's more -- inside of your `MyActivity` class, you’d do more work:
+Inside `MyActivity`, the boilerplate keeps piling up:
 
   1. Add a lot of boilerplate around `findViewById()` to map your Views from `activity.xml`'s layout to the class' fields
   1. Add a lot of code to assign, reassign and remove various listeners
   1. Add a lot of code to structure your events and app architecture
-  1. Add a lot of utility methods and classes that help you accomplish various seemingly simple tasks -- tasks that usually require code duplication because of how Android APIs are built
+  1. Add a lot of utility methods and classes for seemingly simple tasks, often duplicating code because of how the Android APIs are built
   1. Pull in a lot of libraries with Gradle to ease your development process for Android apps
   1. Pull in a lot of libraries with Gradle to help you reduce the amount of Java code needed to accomplish other (again, seemingly simple) tasks
 
-Again, right? You feel my pain?
-
-It's quite repetitive. The whole process is unpleasant even for experienced Android developers. What's maybe even worse, the process is very similar to almost all platforms based on the Java language on JVM.
+It's repetitive, and the ceremony gets tiring even for experienced Android developers. Worse, much of that friction shows up across almost every Java-based platform on the JVM.
 
 ### Welcome, Kotlin
 
-[Kotlin](https://kotlinlang.org) -- a relatively new, statically-typed language developed for the [JVM](https://en.wikipedia.org/wiki/Java_virtual_machine) by [JetBrains](https://www.jetbrains.com) -- has set out to improve all of the situations mentioned above, and as far as I can see... it’s doing a pretty good job at that!
+[Kotlin](https://kotlinlang.org), a relatively new, statically-typed language developed for the [JVM](https://en.wikipedia.org/wiki/Java_virtual_machine) by [JetBrains](https://www.jetbrains.com), sets out to address these exact pain points. From what I've seen so far, it does a compelling job.
 
 This multi-part post contains my thoughts on the matter, some real-world examples, and of course a simple demo you can test and analyze with the source code provided.
 
@@ -39,9 +39,9 @@ This multi-part post contains my thoughts on the matter, some real-world example
 
 My journey with Kotlin started several months ago when I read a blog post about using Kotlin in a production environment for a client, and the writer was surprised when his customer was OK with him using Kotlin. Naturally, I was interested in finding out what Kotlin is exactly in the first place, but also why using it would be a problem for clients.
 
-The first thing I found out was that Kotlin is “just another language”, and I was immediately annoyed by the fact that people are still trying to develop new languages in spite of the enormous, (almost) political influence of huge companies like Oracle, Google, Microsoft and Apple. Like, why? Do we need it? My opinion at the time was that inventing a new JVM language in this day and age was a complete waste of time, so I just left the website and didn’t come back for a while. Another thing that discouraged me was that Kotlin was not at version `1.0` yet, which is something I see immediately as a potential issue with clients...
+My first impression was that Kotlin was "just another language". I was skeptical about introducing yet another JVM language when companies like Oracle, Google, Microsoft, and Apple already held so much influence over platform ecosystems. At the time, it felt like unnecessary fragmentation, and Kotlin wasn't even at `1.0` yet, which I immediately saw as a tough sell for clients. I closed the tab and didn't come back for months.
 
-A few months later, I was reading another blog post about an issue I was having with Doze mode on Android, and the writer explained the issue in detail with really good code examples -- but guess what language he used? Yup, it was Kotlin. I looked through the other examples, and I found that there was “something wrong” with the code I was looking at.
+A few months later, I was reading a detailed post about an Android Doze mode issue, and the code examples were written in Kotlin. Looking closely at the snippets, something immediately caught me off guard.
 
 The source contained something like this:
 
@@ -52,11 +52,9 @@ val men = people - women // ‘men’ is also a ‘People’-type object
 println(Calculation(men)) // no ‘new’ keyword?
 ```
 
-**Wait, what?**
+Subtracting one `Object` from another? Coming from Java (rather than C#), that looked completely unfamiliar. I had seen plenty of quirks across PHP, JavaScript, Shell, and ActionScript, yet this stood out for a JVM language. Groovy offers something similar with its DSL extensions, but Kotlin was my first real encounter with [operator overloading](https://kotlinlang.org/docs/reference/operator-overloading.html) built straight into the compiler rather than bolted on through a plugin. (You can also [try Kotlin live](https://play.kotlinlang.org/) right in the browser, which made experimenting effortless.)
 
-That's not JavaScript, phew! Okay, so... there's something bothering me. Am I reading this right? Subtracting an `Object` from another `Object`? Coming from a Java world (and not C#), this was very weird to see. My previous experience with PHP, JavaScript, Shell, ActionScript, etc. showed me a lot of strange stuff -- but this was out of the ordinary for a JVM language. I quickly found out that Groovy does something similar with its DSL extensions, but Kotlin’s syntax was the first time I saw [operator overloading](https://kotlinlang.org/docs/reference/operator-overloading.html), for example. This is no plugin, this is the real deal. It’s built in, the functionality comes bundled inside the Kotlin compiler. Interesting, right? Btw, did you know that you can [try Kotlin live](https://play.kotlinlang.org/) on their website? I sure didn’t.
-
-The next thing I noticed was the shortened syntax in comparison to Java. Sure, it uses the standard Pascal notation for parameters, Pascal-cased class names, camel-cased variable names, curly brackets to start/end blocks, etc. All of that was familiar, but it was somehow so short! What is normally 3-4 lines in Java, is like 1 line in Kotlin! Then I got more interested, so I discovered more of the Kotlin world, including `inline` functions, `infix` functions, `extension` functions, and `higher-order` function types.
+The next thing that stood out was how concise the syntax was compared to Java. It kept familiar conventions (Pascal-cased class names, camel-cased variables, curly braces for blocks), yet what usually takes 3 to 4 lines in Java collapsed into one. That pulled me further in, and I started exploring `inline`, `infix`, `extension`, and higher-order functions.
 
 Here's another example:
 
@@ -66,9 +64,9 @@ list.swap(0, 2) // how is this possible? where is swap() defined?
 println(list) // output is [3, 2, 1]. toString() is automatic?
 ```
 
-A few new things happening here. That `mutableListOf()` call is a call to Kotlin's `stdlib` package. No qualifier class? Nope, not needed. Functions and properties can be **first-class citizens** in Kotlin. This means that you can have functions defined **outside** of Kotlin classes. Just slap your function directly into the `.kt` file, like in Python.
+A few interesting things are happening here. `mutableListOf()` comes straight from Kotlin's `stdlib` with no enclosing utility class needed. Functions and properties are **first-class citizens** in Kotlin, which means you can declare top-level functions directly in a `.kt` file, much like in Python.
 
-Moving on -- the `swap()` function... here's the definition of that function:
+Next is `swap()`. Here is how it's defined:
 
 ```kotlin
 // Swapping is an "extension" function
@@ -79,40 +77,39 @@ fun <T> MutableList<T>.swap(index1: Int, index2: Int) {
 }
 ```
 
-Woah, nice! An [extension function](https://kotlinlang.org/docs/reference/extensions.html) allows you to introduce additional class functionality without actually inheriting from the class. Quite interesting, similar to something C# has.
+An [extension function](https://kotlinlang.org/docs/reference/extensions.html) lets you add behavior to an existing class without inheriting from it, similar to what C# offers.
 
-Finally, how did the list output from that example "just work"? Well, Kotlin has [smart type-casting](https://kotlinlang.org/docs/reference/typecasts.html), so it knew how to convert the list Object into the desired String value. There's also stuff like `joinToString()` on all Collections where you can specify a delimiter and other interesting stuff around getting a custom-formatted String from a Collection.
+Finally, `println(list)` formats the collection automatically via `toString()`, and Kotlin's `stdlib` adds helpful utilities like `joinToString()` on collections when you want custom delimiters or formatting. Kotlin also supports [smart casts](https://kotlinlang.org/docs/reference/typecasts.html), which cut down on redundant explicit casting elsewhere.
 
 ### Into the rabbit hole
 
-After using Kotlin for a while in some of my hobby projects, I was amazed at how lovely Kotlin was to work with. How can **you** try it? Well, just go to the official website and follow the step-by-step instructions, it’s super easy. I installed an IntelliJ IDEA plugin that allows me to automatically convert Java to Kotlin directly inside the IDE, so that’s an option too. It's coming to IntelliJ IDEA as a built-in plugin soon.
+After using Kotlin in a few side projects, I was genuinely impressed by how pleasant it was to write. Getting started is straightforward via the setup instructions on the official site, and the IntelliJ IDEA plugin includes an automated Java-to-Kotlin converter directly in the IDE (with built-in IDE support on JetBrains's roadmap at the time of writing).
 
-Anyway, I’ll try to quickly brush on some of the things most people are interested in. Weird or bad things first.
+Before going further, here are the trade-offs and rough edges I ran into early on:
 
-  * Small community for now
-  * Supported in IntelliJ products only for now
-  * Classes are `final` by default (or... this may be good?)
-  * No implicit conversion between `int` and `long`
-  * Not all 3rd-party libraries support Kotlin directly
+  * A still-small community at this stage
+  * First-class IDE support limited primarily to JetBrains products
+  * Classes are `final` by default (which nudges you toward composition over inheritance, though it takes adjustment)
+  * No implicit conversion between `Int` and `Long`
+  * Not all third-party Java libraries expose Kotlin-friendly APIs out of the box
 
-I read that JetBrains is working hard on resolving all of these, so... stay tuned?
+Most of the ecosystem gaps are actively being worked on by JetBrains, while the language design choices like `final` by default are intentional.
 
-Now, on to the good stuff.
+On the positive side, a lot already works remarkably well:
 
-  * **Compilation speed using Gradle**. Recently introduced incremental compilation works well, so compiling is really fast now
-  * **Kotlin IDEA plugin performance**. It's really fast and convenient
-  * **Annotations**. No problems for me, either I’m not using the problematic annotations, or they made everything work out of the box
-  * **Tests**. You can write tests in Kotlin, it’s super easy
-  * **Interoperability with Java**. Believe it or not, you can use Kotlin code from Java, and Java code from Kotlin. This means that you can keep your production code written in Java and write tests in Kotlin. Or you can gradually migrate to Kotlin if you wish
-  * **Compile output**. Kotlin can compile into JVM bytecode that works perfectly on standard and Android JVMs, or even into JavaScript to debug or run in the browser
-  * **Functional programming**. Kotlin does not force you to learn functional programming, but it allows you to use higher-order functions and lambdas if you want to
-  * **Java versions**. Kotlin targets Java 6 today, so no issue there either
-  * **Documentation and tutorials**. JetBrains gave a great reference doc with examples of everything. Everything is open-source on GitHub, so you can check it out at any time
-  * **Data classes**. _(personal favorite)_ A simplified way of generating `data` classes to avoid boring boilerplate code such as `hashCode()`, `equals()`, `copy()` and `toString()`. Also removes getters and setters and overloaded constructors
-  * **Learning curve**. Depends on you, really. But it’s definitely something fun to try out!
+  * **Compilation speed using Gradle**. Recently introduced incremental compilation works well and keeps build times fast
+  * **Kotlin IDEA plugin performance**. Responsive and convenient in day-to-day work
+  * **Annotations**. No issues in my projects so far; everything worked out of the box
+  * **Tests**. Writing tests in Kotlin is straightforward and makes a low-risk entry point
+  * **Interoperability with Java**. You can call Kotlin from Java and Java from Kotlin, which means you can keep production code in Java while writing tests in Kotlin, or migrate gradually
+  * **Compile output**. Kotlin compiles to JVM bytecode compatible with standard and Android JVMs, and can also target JavaScript for browser environments
+  * **Functional programming**. Kotlin doesn't force a functional style, but gives you higher-order functions and lambdas whenever they fit the problem
+  * **Java versions**. Kotlin currently targets Java 6 bytecode, which keeps Android compatibility straightforward
+  * **Documentation and tutorials**. JetBrains maintains clear reference documentation with examples, and the language is open-source on GitHub
+  * **Data classes**. _(personal favorite)_ A concise way to generate `hashCode()`, `equals()`, `copy()`, and `toString()`, removing getters, setters, and overloaded constructors
+  * **Learning curve**. Manageable for any Java developer, and rewarding to pick up
 
-Oh, right, I almost forgot! One more thing. 😬
-Kotlin is completely [null-safe](https://kotlinlang.org/docs/reference/null-safety.html) **at compile-time**. Ready to switch?!
+One last feature worth highlighting: Kotlin builds [null-safety](https://kotlinlang.org/docs/reference/null-safety.html) directly into its type system **at compile-time**.
 
 ```kotlin
 var a: String = "abc"

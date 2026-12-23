@@ -8,30 +8,32 @@ tags: [dev, software, apps, android, kotlin]
 featured: false
 ---
 
+_Note: Written in late 2016 using Kotlin 1.0.6 and early Android tooling (including Kotlin Android Extensions, which were later deprecated in favor of View Binding). Kept as a historical walkthrough._
+
 ### Previous work
 
-Before we start, I want to invite you to read the first part of the series here on the site. If you read that, you'll now be glad to know that this part is a direct hands-on development overview of how I made an Android app using only Kotlin and the standard Android SDK.
+If you haven't read the first part of this series yet, start there for the language overview. This follow-up is a hands-on walkthrough of building an Android app using Kotlin and the standard Android SDK.
 
-If you’ve read this far, it probably means that you’re interested in using Kotlin as your primary programming language on Android (or another platform). I'd say you're also probably right for taking action “against” using Java. Before diving in any deeper here, take a look at [this awesome talk](https://www.youtube.com/watch?v=R0J_Jl7bKY8) by [Hadi Hariri](https://twitter.com/hhariri), just to get a better sense of where things are now with Kotlin and JetBrains.
+If you're considering Kotlin as a primary language on Android or the JVM, [this talk](https://www.youtube.com/watch?v=R0J_Jl7bKY8) by [Hadi Hariri](https://twitter.com/hhariri) is worth watching for a clear overview of where Kotlin and JetBrains stand at this point.
 
-So far, you’ve seen the language and my somewhat fanboyish introduction to Kotlin. Now, let’s get to the real stuff. Kotlin is today at [version 1.0.6](https://blog.jetbrains.com/kotlin/2016/12/kotlin-1-0-6-is-here/), introducing some new and helpful language constructs, plus some overall stability and bugfix improvements. Still, even though it’s considered "stable" and production-ready by the language authors, many people are still holding off on actually releasing their apps to the public with Kotlin inside. I just want to say that **it's fine**. What a lot of teams are doing is writing Unit and Integration tests using Kotlin. From my point of view, that’s a really easy way of transitioning to Kotlin and learning the language, but still keeping stability in the main product you are developing. After I played around with Kotlin in my free time, I decided to do one whole app (including tests and app code) in Kotlin.
+As of writing, Kotlin is at [version 1.0.6](https://blog.jetbrains.com/kotlin/2016/12/kotlin-1-0-6-is-here/), bringing new language improvements alongside stability and bug fixes. Even though JetBrains considers it production-ready, many teams are still cautious about shipping Kotlin in customer-facing apps, and that's completely reasonable. A common low-risk approach is starting with unit and integration tests in Kotlin, learning the language while keeping production code unchanged. After experimenting on smaller pieces in my spare time, I decided to build an entire app, both tests and application code, in Kotlin.
 
 ### Running with it
 
-You’re a developer, so it's likely that you have a pet project or idea in which you try out all kinds of new stuff you stumble upon. For me, that pet project is **Timecrypt** (now deprecated in favor of other stuff). It's my idea of a free, open-source, messaging API that allows users to send, schedule, read and self-destruct text messages over the Internet, through encrypted channels. Basically, what it does is just encrypt (optionally using a custom passphrase) and store messages on a server, until they are loaded a specific number of times, or a specific deadline date is reached. The receiver's side is the only one who can decrypt the messages. Essentially, it’s expected of you to provide the server implementation following the specified API specification (or use the provided demo implementation) -- and your ready to run it. I wanted to create a Timecrypt Android app for a while now, and since I was preparing to test out Kotlin in a real-world app, this was a no-brainer.
+Most developers have a side project where they test new tools and ideas. Mine was **Timecrypt** (since deprecated), a free, open-source messaging API for sending, scheduling, reading, and self-destructing encrypted text messages. It encrypts a message (optionally with a custom passphrase) and stores it on a server until it hits a view count limit or expiration date; only the recipient can decrypt it. You bring your own server following the API specification (or use the demo server), and you're ready to run it. I had been meaning to build a Timecrypt Android client, so it was an obvious testbed for Kotlin.
 
-A few weeks after Kotlin 1.0.3 was published ... a decision was made. Timecrypt, get ready to meet Kotlin!
+A few weeks after Kotlin 1.0.3 came out, I started building it.
 
 #### The first phases
 
-The first thing I did was similar to what other people do with Kotlin today -- create some tests. In order to use Kotlin in your project, you need to import Kotlin’s standard library (`stdlib`) and teach Gradle how to compile Kotlin -- here is a [great tutorial](https://kotlinlang.org/docs/tutorials/kotlin-android.html) to quickly get started.
+I began the same way many teams ease into Kotlin: by writing tests. To add Kotlin to an Android project, you include Kotlin's standard library (`stdlib`) and configure Gradle to compile Kotlin sources. Here is a [helpful tutorial](https://kotlinlang.org/docs/tutorials/kotlin-android.html) for getting that setup in place.
 
 After Kotlin is configured, you can start writing tests. What should I test first? Since I already had the API defined, my first step was to build an HTTP module that would directly use my REST API. I did that using [Retrofit](https://lysine.dev/retrofit/), of course, and it was a good and simple choice that allowed me to focus on other, more important stuff. The networking module, Retrofit, and my custom-built controller are in the `v2/api/` package (in case you want to see the source later).
 
-The three simple Kotlin interfaces I had to create for my HTTP **responses** were:
+The three simple Kotlin classes I created for my HTTP **responses** were:
 
 ```kotlin
-// Comes from the the ‘/create’ endpoint
+// Comes from the ‘/create’ endpoint
 class CreateResponse(
   val id: String?,
   @Json(name = "status_code") val statusCode: Int
@@ -53,9 +55,9 @@ class IsLockedResponse(
 ) : TimecryptResponse
 ```
 
-All of them extend the common `TimecryptResponse` class -- a simple marker interface so that I can use a common reference in the `TimecryptController`. There's been some talk about sealed classes to allow this out of the box, but there's still nothing official.
+All three implement a common `TimecryptResponse` marker interface so I can reference them uniformly in `TimecryptController`. (Sealed classes are a natural fit for this pattern, though at the time of writing their support for hierarchies across files is still limited.)
 
-You would maybe think now: “Okay, so these come in from the server to me, mapped into Kotlin objects, but essentially they are just plain JSON objects, right?” -- and you would be correct, yes. In JavaScript, you wouldn’t need to create these classes, as JSON objects are natively and directly accessible from JS code. Here we needed Retrofit and its Kotlin support to have it handled automatically. Next thing we need is a **message** class -- the one you would fill with data while creating or reading a message -- and similar to these 3 responses from above, it is a simple Kotlin representation of a JSON object.
+Each of these is simply a typed Kotlin model for a JSON response from the server. Unlike JavaScript, where JSON objects are accessible natively, on the JVM we rely on Retrofit and a converter to deserialize them automatically. Next, we need a **message** class to hold data when creating or reading a message, following the same pattern.
 
 What I came up with is:
 
@@ -71,11 +73,9 @@ class TimecryptMessage(
 ) : Parcelable
 ```
 
-I'm thinking that `data` classes might be more appropriate here and above... but let's see later.
+Using `data` classes here and in the response models would likely be cleaner, which is something I plan to revisit.
 
-Now we have (very declaratively) created all these small components required to make the HTTP requests to the REST API. What we are still missing is the “meat”, the module that actually makes the requests. 
-
-Luckily, this is also super-simple using Kotlin and Retrofit:
+With the request and response models declared, the remaining piece is the interface that actually defines the HTTP calls. With Kotlin and Retrofit, that stays remarkably concise:
 
 ```kotlin
 interface TimecryptRestApi {
@@ -107,22 +107,22 @@ One more technical thing I had to do is create a developer-friendly API, open to
 
 I could have done one of these things I thought of at the time:
 
-  1. Create the Retrofit instance inside of each Activity (or use a dependency injection mechanism to create a singleton) -- then use RxJava or similar library to do asynchronous work using `TimecryptRestApi`. This is bad for obvious reasons (breaking SOLID in a few places)
-  2. Manage a single Retrofit instance and do all asynchronous work inside a custom-built `TimecryptController`, or something like that. Repository?
+  1. Create the Retrofit instance inside each Activity (or inject a singleton) and use RxJava or a similar library for asynchronous work against `TimecryptRestApi`. That couples networking concerns directly to the UI layer and breaks separation of concerns.
+  2. Manage a single Retrofit instance and encapsulate asynchronous calls inside a dedicated `TimecryptController` (effectively a repository).
 
-I chose the second option as it seemed less cryptic to the users who never encountered any of these libraries, and also it doesn't break SOLID as much. I called it "Controller" even though it's really a repository... but it doesn't matter for now, I just want to move on.
+I went with the second option: it keeps the responsibilities cleaner and is easier to follow for readers who haven't worked with RxJava. Naming it "Controller" when it behaves more like a repository isn't ideal, but it was enough to keep the experiment moving.
 
-#### The main dish
+#### The UI layer
 
-Now that my controller and my network module are ready, it’s time to get to the UI stuff. I'm skipping presenters and view models because this is still not well defined anywhere by Google.
+With the networking layer in place, it's time to look at the UI. I intentionally skipped presenters and view models here to keep the demo focused, especially since Google doesn't yet provide an official architecture pattern for Android.
 
 Timecrypt for Android has several UI states:
 
-  1. **No message** -- user hasn’t entered any text yet
-  1. **Creating message** -- user is typing and setting up the message
-  1. **Message created** -- user’s message is stored on the server
-  1. **Reading message** -- user arrived to the app trying to read a message
-  1. **Unlocking message** -- awaiting a password for the message
+  1. **No message**: the user hasn't entered any text yet
+  1. **Creating message**: the user is typing and configuring the message
+  1. **Message created**: the message is stored on the server
+  1. **Reading message**: the user opened the app to read a message
+  1. **Unlocking message**: awaiting a password to decrypt the message
 
 I decided to merge the first two states into one, and also the last two states into one as well, creating the following structure:
 
@@ -134,15 +134,15 @@ The **Create** button shows a “please wait” UI while we create the message o
 
 **LinkDisplay activity (state 3)**
 
-This activity is responsible only for displaying information about the message that has just been created by the Timecrypt server. Users can copy, share or view the message from here. The **Create** button moves the user back to `CreateMessage` activity
+This activity is responsible only for displaying information about the message that has just been created by the Timecrypt server. Users can copy, share or view the message from here. The **Create** button moves the user back to `CreateMessage` activity.
 
 **ReadMessage activity (states 4 and 5)**
 
-This activity is responsible for loading and displaying a message from another source, e.g. when someone sends you a link to the Timecrypt message they created. It also handles the password entry flow if the message received was locked by a password. The **Create** button here moves the user back to `CreateMessage` activity. It’s shown only when the message is properly unlocked. The **Unlock** button sends the entered password to the Timecrypt server to unlock the message. Users will never know if they entered a wrong password, they will just get a messed up message if password is wrong. This page is shown only if the message is not yet unlocked.
+This activity is responsible for loading and displaying a message from another source, e.g. when someone sends you a link to the Timecrypt message they created. It also handles the password entry flow if the message received was locked by a password. The **Create** button here moves the user back to `CreateMessage` activity. It's shown only when the message is properly unlocked. The **Unlock** button sends the entered password to the Timecrypt server to unlock the message. Users won't know if they entered a wrong password; they will just see garbled output. This page is shown only if the message is not yet unlocked.
 
-All of the layouts are fairly simple, I wouldn't go to deeply into it. 
+The layouts themselves are simple enough that they don't need a detailed walkthrough.
 
-There's one really interesting Kotlin thing to note here -- I wanted to automatically notify all listeners when my message property changes inside of any fragment, so here is a sample of how that would work:
+One useful Kotlin feature stood out here: I wanted to automatically notify all listeners whenever the `message` property changed from any fragment. Here is how that looks with a custom setter:
 
 ```kotlin
 // a Kotlin property with an overridden setter so that I can notify listeners
@@ -152,18 +152,16 @@ override var message: TimecryptMessage
   get() = _message
   set(value) {
     _message = value
-    // notify only there are listeners
+    // notify only if there are listeners
     if (listeners.size > 0) {
       onMessageUpdated()
     }
   }
 ```
 
-Fun and easy, right? Attaching a listener to a class property... mind blown!
+Having custom property setters built right into the language keeps state-change notifications clean and self-contained.
 
-Wait, one more fun thing. How do I notify my listeners exactly? All listeners are stored by the emitter interface's implementor, keeping a reference to the listener list.
-
-The emitter function notifying them is:
+For dispatching those notifications, the emitter stores the listener list and exposes a single higher-order function:
 
 ```kotlin
 // ‘event’ is a function taking a listener and returning Unit (void in Java)
@@ -172,21 +170,15 @@ fun notifyListener(event: (OnMessageChangedListener) -> Unit) =
   listeners.forEach(event)
 ```
 
-Whaaaaaatttt?? How does that work?!
-
-  - These are called higher-order functions, basically passing a function instance around
-
-Here is an example of how I use the `notify` function with a shorthand lambda expression when the message changes:
+Because Kotlin treats functions as first-class values, you can pass a lambda directly at the call site when the message changes:
 
 ```kotlin
 notifyListener { it.onTextInvalidated(true) }
 ```
 
-I think you'll agree that in today’s state of Java compatibility on Android this simply **cannot be done**. Even if it's possible using retro-lambda and similar tools, it would still be done using multiple classes, interfaces and callback functions... I'd rather just give up and use a 3rd-party event bus that is generic enough.
+Given the state of Java support on Android right now, replicating this cleanly isn't realistic. Even with Retrolambda or similar tools, you still end up juggling extra interfaces and callback boilerplate, to the point where most teams just reach for a third-party event bus instead.
 
-Okay, enough hate for Java 😬
-
-Another interesting function (and I really can’t mention everything here) is the "toggle visibility" shorthand for Views. Here it is:
+Another handy example is a small extension function for toggling View visibility:
 
 ```kotlin
 protected fun View.toggleVisibility() = 
@@ -194,15 +186,15 @@ protected fun View.toggleVisibility() =
   else visibility = View.VISIBLE
 ```
 
-Boom, done. You can now call `toggleVisibility()` on each View, anywhere! Again, something that would be impossible in Java.
+With those three lines, `toggleVisibility()` is available on any `View` directly, without a static utility class.
 
 #### Final touches
 
 What about page/fragment management? Well, since I use an overridden variant of the `ViewPager` to be able to toggle touch handling, it’s only a few lines of code. I won’t write anything more about it.
 
-My `SwipeAdapter` implementation that I use with it is also an emitter, but it requires more functionality than just that. It also serves as a relay between the activity and all internal pages. It can forward or stop events passing between any two activity/fragment components, and it also manages the caching and destruction of pages. Probably it shouldn't do all of this, but I wanted to demonstrate the power of Kotlin!
+My `SwipeAdapter` is also an emitter, and it handles a bit more than it probably should in a production app: relaying events between the activity and child pages, controlling event propagation, and managing page caching and destruction. I kept it all in one class here to test how cleanly Kotlin handles multiple responsibilities and default constructor parameters.
 
-Here is everything that my adapter implements and requires for construction:
+Here is everything the adapter implements and takes in its constructor:
 
 ```kotlin
 class SwipeAdapter(
@@ -213,34 +205,30 @@ class SwipeAdapter(
 ) : FragmentPagerAdapter(manager), OnMessageChangedListener, OnMessageChangedEmitter
 ```
 
-But it's so easy to declare classes with constructor arguments!
-
-Next, to actually construct the adapter, an activity or a DI container needs to do something like this:
+Because `listeners` has a default value, constructing the adapter from an activity or DI container stays compact:
 
 ```kotlin
 val swipeAdapter = SwipeAdapter(this, message, supportFragmentManager)
 ```
 
-Again, really easy and concise.
-
-There's more!
+Kotlin Android Extensions also provide synthetic View imports:
 
 ```kotlin
 import kotlinx.android.synthetic.main.activity_create_message.*
 ```
 
-Do you know what that does? It converts your View ID resource names into **class properties**, doing the `findViewById()` search only when you use the property for the first time. It literally removes all of the View finding boilerplate! You can read more about it [here](https://kotlinlang.org/docs/tutorials/android-plugin.html).
+That single import exposes your layout's View IDs as properties and resolves `findViewById()` lazily on first access, removing the usual View lookup boilerplate. You can read more in the [Android Extensions documentation](https://kotlinlang.org/docs/tutorials/android-plugin.html).
 
-And the last snippet for this post is the tag String for the Android logger:
+One minor wart I ran into was defining a logger tag string:
 
 ```kotlin
 private val TAG = ReadMessageActivity::class.simpleName!!
 ```
 
-Ok, I agree, that’s a bit ugly.
+That `!!` isn't pretty, though it's a small trade-off.
 
 ### To recap
 
-Kotlin really feels powerful. It's short and to the point, while allowing a lot of things. It made my app a lot smaller and a lot more readable. It also has a small footprint, and it’s easy to get used to. It’s also fully interoperable with Java. It makes writing programs a real joy (again?).
+Kotlin delivers a strong combination of conciseness and expressiveness. It made this app noticeably smaller and easier to read, adds a minimal runtime footprint, has a gentle learning curve for Java developers, and interoperates cleanly with existing Java code. It genuinely makes Android development enjoyable again.
 
-It’s ready for production, so let’s start using it already! 😬
+Even at 1.0, it feels ready for real projects, and worth adopting incrementally.

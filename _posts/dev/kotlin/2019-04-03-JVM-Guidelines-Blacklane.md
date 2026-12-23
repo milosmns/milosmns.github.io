@@ -8,12 +8,10 @@ tags: [dev, software, apps, android, kotlin, java]
 featured: false
 ---
 
-Keeping it short (and sweet?); I have a freebie to share!
+A quick share from our team at [Blacklane](https://www.blacklane.com/en/).
 
-It's something that we compiled over time and it might be valuable for new JVM developers or future contributors to our products at [Blacklane](https://www.blacklane.com/en/).
+We're open-sourcing our [JVM source code guidelines](https://web.archive.org/web/20221225122214/https://github.com/blacklane/jvm-source-guidelines), compiled over time for JVM engineers and contributors working on our codebase.
 
-We're publishing our [JVM source code guidelines](https://web.archive.org/web/20221225122214/https://github.com/blacklane/jvm-source-guidelines).
+The document collects our conventions, rules, and automated checks for writing clean, concise, and readable Java and Kotlin.
 
-This document contains various resources on how to write clean, concise and readable code in Java and Kotlin, compliant with our internal rules and checks at Blacklane.
-
-Happy coding! 😬
+Happy coding!
