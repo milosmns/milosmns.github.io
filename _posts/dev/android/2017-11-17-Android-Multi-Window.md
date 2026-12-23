@@ -8,9 +8,11 @@ tags: [dev, software, apps, android]
 featured: false
 ---
 
+_Note: Written in 2017 for Android 7.0–7.1 (Nougat), when split-screen multi-window first arrived on stock Android. Later Android releases and Jetpack WindowManager handle multi-window layouts and configuration changes differently._
+
 #### Inspiration
 
-If you’re supporting Android Nougat (OS 7.0-7.1, SDK 24-25), you probably know that one of the biggest changes introduced is the support for [multi-window user experience](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode). Most of the apps are now allowing users to get into the new, minimized viewing mode. But, you’re probably also [having issues](https://stackoverflow.com/questions/tagged/android-7.0-nougat%20multi-window%20android?mode=all) while preparing apps for the split-screen view... I sure am... so, I wanted to create a demo app to share an example of how Android chooses which layout to render.
+One of the biggest changes introduced in Android Nougat (OS 7.0–7.1, SDK 24–25) was native support for [multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode). Preparing existing layouts for split-screen came with plenty of [subtle edge cases](https://stackoverflow.com/questions/tagged/android-7.0-nougat%20multi-window%20android?mode=all), and I ran into several of them myself. I built a small demo app to observe how Android chooses which layout resource to render in each split-screen configuration.
 
 #### Structure
 
@@ -43,11 +45,11 @@ Stock Android Nougat offers 3 split-screen configurations while in portrait mode
 *Landscape mode / 1:1*
 {: refdef}
 
-**Note** -- Samsung devices offer finer control over the split ratio, which I personally find completely useless, and that behavior introduces some issues with detecting the configuration, of course... more on Samsung a bit later.
+**Note:** Samsung devices allow arbitrary split ratios rather than fixed steps, which introduces edge cases when detecting configuration changes. More on Samsung's behavior below.
 
 #### Under the hood
 
-This app will detect the current activity's split-screen configuration. By looking at the app, we’ll know which layout was be loaded by the OS. Moving between stock Android's split-screen configurations will always trigger an Activity’s recreation cycle: `pause` → `stop` → `destroy` → `create` → `start` → `resume`. So, yes, the **full cycle**. 
+This app will detect the current activity's split-screen configuration. By looking at the app, we'll know which layout was loaded by the OS. Moving between stock Android's split-screen configurations always triggers an Activity recreation cycle: `pause` → `stop` → `destroy` → `create` → `start` → `resume`. So, yes, the **full cycle**.
 
 I'll also be using a library I’ve been working on ([SillyAndroid](https://github.com/appifyhub/silly-android#silly-android)). If you check out the source code, you’ll see that there is nothing special about these checks and you can do them manually if you prefer to. It's just resources in resource folders and switch/case/when clauses in bytecode.
 
@@ -81,7 +83,7 @@ textView.text = "Activity is now in $screenMode mode,\n" +
   "Device is in $deviceOrientation.\n"
 ```
 
-To be sure that the description was really changed, we’ll also recolor the visible views to some random colors. Both `Coloring` and `getContentView()` come also from my Silly Android library.
+To be sure that the description was really updated, we'll also recolor the visible views to random colors. Both `Coloring` and `getContentView()` also come from my Silly Android library.
 
 See the coloring code:
 
@@ -93,15 +95,15 @@ textView.setTextColor(Coloring.contrastColor(backgroundColor))
 
 Now, if we put all of that into a single function, we can call the function from the Activity’s `onCreate()` callback, and check the results in the UI.
 
-### Samsung...
+### Samsung devices
 
-As you may know by now, Samsung always has their own way of doing things... and split-screen is not an exception. Apart from offering all of the mentioned ratios by default, they also offer a slider to make the apps split anywhere across the screen. It seems useful, right? It's not, and it's not worth the headache that comes with such a feature.
+Samsung implements its own multi-window extensions on top of stock Android, and split-screen resizing is no exception. Beyond the standard ratios, Samsung devices provide a continuous slider that lets users split the screen at arbitrary points. While that adds flexibility for the user, it introduces a real trade-off for app developers.
 
-The feature, of course, causes new issues. Dragging and releasing the slider **anywhere else but** on `1:1`, `1:2` or `2:1` ratios **will not cause the activity to be recreated**.
+In practice, dragging and releasing the slider **anywhere other than** the `1:1`, `1:2`, or `2:1` ratios **will not cause the activity to be recreated**.
 
-How can we detect any changes, given that the Activity is not recreated?
+How can we detect layout changes when the Activity is not recreated?
 
-Well, there's a workaround. You need to track the Configuration changes manually. There is no need to add anything in the `AndroidManifest` for this tracking, just override the `onConfigurationChanged()` callback on the Activity. To detect if split-screen ratio and window size has changed, you need to look for a `screenSize` changed flag. This also means that you need to save the last configuration somehow...
+There is a workaround: track `Configuration` changes manually. You don't need to add anything to `AndroidManifest.xml`; simply override the Activity's `onConfigurationChanged()` callback. To detect when the split-screen ratio and window size have changed, check for the `screenSize` diff flag and keep a reference to the previous configuration to compare against.
 
 The code snippet is below.
 
@@ -151,5 +153,3 @@ You can find the app's source:
 To download the app and test for yourself:
 
   - [GitHub Releases](https://github.com/milosmns/split-screen-test/releases/tag/v1.2)
-
-Have fun split-screening! 😬

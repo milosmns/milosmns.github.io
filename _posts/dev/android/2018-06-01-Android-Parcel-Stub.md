@@ -8,9 +8,9 @@ tags: [dev, software, apps, android]
 featured: false
 ---
 
-Did you ever wonder how to test any `Parcelable` data? Like a class implemented from the `Parcelable` interface, some kind of state class, or maybe something needs to be Parcelable inside of your custom Android Views... well, you would probably skip the testing altogether, right? It’s almost impossible to mock it properly and the implementation is simple enough not to make any errors anyway, right? Right?
+If you've ever tried to unit-test a `Parcelable` class on the JVM, whether a state object or saved state inside a custom Android View, you may have been tempted to skip testing it altogether. `Parcel` is notoriously awkward to mock properly, and the boilerplate looks simple enough that it feels safe to trust by inspection.
 
-Not a good idea. If you **add or edit** fields in your Parcelable's implementation class, it’s easy to forget to update the Parcelable implementation in all (3?) places. Reading about this issue, I found some bare-bones solutions, for example [this one](https://gist.github.com/Sloy/d59a36e6c51214d0b131)... but I eventually came up with a simple but more complete solution for this problem.
+That's a risky assumption. Whenever you **add or edit** fields in a `Parcelable` class, it's easy to forget to update every place where fields are written and read back. While researching workarounds, I came across a few bare-bones approaches like [this one](https://gist.github.com/Sloy/d59a36e6c51214d0b131), and eventually put together a slightly more complete fake.
 
 ### My version
 
@@ -72,6 +72,4 @@ class ParcelFake {
 }
 ```
 
-You would use it just like a normal Parcel -- get an instance by calling the static `obtain()` method on that class, write and read using the Parcel's well-known class methods.
-
-Happy stubbing! 😬
+You use it just like a standard `Parcel`: get an instance by calling `ParcelFake.obtain()`, then write and read values using the usual `Parcel` methods.

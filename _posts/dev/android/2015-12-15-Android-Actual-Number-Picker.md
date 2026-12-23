@@ -8,7 +8,7 @@ tags: [dev, software, apps, android, open-source]
 featured: false
 ---
 
-I wrote a somewhat decent View as a replacement for the huge native number picker. I don't find the default one very nice to use or look at...
+I wrote a compact custom `View` to replace the oversized native Android `NumberPicker`, which I've always found awkward to use and style.
 
 The properties are easy to change and set up:
 
@@ -35,6 +35,6 @@ The properties are easy to change and set up:
   app:value="50" />
 ```
 
-Anyway, here’s the source code:
+Here's the source code:
 
   - [GitHub Repository](https://github.com/appifyhub/actual-number-picker)

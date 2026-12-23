@@ -10,7 +10,7 @@ featured: false
 
 ### Inspiration
 
-If you ever created an app that has more than 2 activities, it’s likely that you needed to change the [launch mode](https://developer.android.com/guide/topics/manifest/activity-element.html#lmode) for some of them. I must admit that the whole thing is still a bit confusing to me...  Normally, I need to visualize everything in order to fully understand what happens -- that's what I was going to do with the screen navigation back stack too. There was a lot of information online already (also a lot of useless stuff, heh) but eventually I decided to create a simple app to demonstrate how activity stacking actually works and what happens inside.
+If you've ever created an app with more than two activities, you've probably needed to change the [launch mode](https://developer.android.com/guide/topics/manifest/activity-element.html#lmode) for some of them. I'll admit the behavior can still be tricky to reason about. Normally, I need to visualize a system to fully understand what happens, and I wanted to do the same for the navigation back stack. There was already plenty of information online (some of it outdated or contradictory), so I decided to build a simple app to observe how activity stacking actually works under the hood.
 
 ### Experiment setup
 
@@ -20,13 +20,13 @@ On to the main point.
 
 The app shows the activity title on top of each screen, describing what kind of activity you’re currently looking at. It also displays that activity’s Intent origin (where it was started from). Next to it, each screen also shows the current activity’s task ID, and the corresponding task ID from the origin activity.
 
-Below all of that, there’s a list of currently active tasks from the OS -- or, at least the tasks we could access using the new API) -- so that you can see exactly what happens when you switch to another activity. You should only be interested in the launcher task and your app’s tasks and ignore the other ones.
+Below all of that, there's a list of currently active tasks from the OS (at least the tasks exposed through Android's task API), so you can see exactly what happens when you switch to another activity. Focus on the launcher task and your app's tasks and ignore the rest.
 
-To change/switch/go to another type of activity, just use one of the buttons at the bottom, options are: `default`, `singleTop`, `singleTask`, `singleInstance`. You can read more about the tasks and back stack from the [official docs](https://developer.android.com/guide/components/activities/tasks-and-back-stack.html), or take a look at this [explanation video](https://www.youtube.com/watch?v=MvIlVsXxXmY) presented by Google's team.
+To launch another type of activity, use one of the buttons at the bottom: `default`, `singleTop`, `singleTask`, or `singleInstance`. You can read more about tasks and the back stack in the [official docs](https://developer.android.com/guide/components/activities/tasks-and-back-stack.html), or watch this [explanation video](https://www.youtube.com/watch?v=MvIlVsXxXmY) from Google's team.
 
 ### Results
 
-To illustrate what I detected during this task and backstack experiment, I created a video using the app mentioned above and going through various scenarios, recording all of that and then wasting a few hours on preparing the output. **Warning**: there's some irritating background music I couldn't get rid of. 😬
+To illustrate what I observed during this experiment, I recorded a walkthrough running through various launch-mode scenarios in the app. **Note:** the video has background music baked into the track, so you may want to mute it.
 
 <p><iframe
   src="https://player.vimeo.com/video/201011854"

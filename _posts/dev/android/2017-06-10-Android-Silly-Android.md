@@ -8,23 +8,25 @@ tags: [dev, software, apps, android]
 featured: false
 ---
 
+_Note: Written in 2017 for Java-based Android development, before Kotlin and Android Jetpack made many of these helpers unnecessary._
+
 ### The initial release
 
-If you met me in recent months, you've heard my complaining about the same Android chores over and over. Well, the work on that is done, the chores are now automated, and my utility library **Silly Android** is ready for a release.
+If we talked in recent months, you've probably heard me grumbling about the same repetitive Android boilerplate. That work is finally packaged up, and my utility library **Silly Android** is ready for release.
 
-I'm hopeful that this work primarily addresses the most common issues with the Android APIs nowadays, while also allowing us to quickly start up new projects and maintain the older ones more easily.
+The goal is to sand down the most common rough edges in the Android APIs so we can spin up new projects faster and keep older ones easier to maintain.
 
-Why "Silly", you may ask? Because the original API decisions are just silly, so I decided to call the fixes that way too.
+Why "Silly"? Because some of the workarounds Android's platform APIs force on you feel a little silly, so the name stuck.
 
 Contributions are welcome:
 
   - [GitHub repository](https://github.com/appifyhub/silly-android)
 
-### Updates and future releases
+### Updates
 
-An update as per **mori-honest**'s request ([see here](https://github.com/appifyhub/silly-android/issues/4)), Silly Android now also includes access to the software keyboard. Read more below.
+Following a request from **mori-honest** ([issue #4](https://github.com/appifyhub/silly-android/issues/4)), Silly Android also includes software keyboard helpers.
 
-To detect when soft keyboard is shown:
+To detect when the soft keyboard is shown:
 
 ```java
 @Override
@@ -33,7 +35,7 @@ public void onKeyboardShown(int size) {
 }
 ```
 
-To detect when soft keyboard is hidden:
+To detect when the soft keyboard is hidden:
 
 ```java
 @Override
@@ -50,7 +52,7 @@ hideKeyboard();
 
 All of these are directly available in Silly Android’s `Easy` components, i.e. `EasyActivity`, `EasyFragment`, `EasyDialog`, and transitively available in all `Parsable` components.
 
-#### The future
+#### Looking ahead
 
-I hope that with Kotlin we won't need utilities such as Silly Android anymore.  
-But until then, this fixes a lot of the _silly_ APIs. 😬
+My hope is that as Kotlin matures on Android, we won't need Java utility libraries like Silly Android anymore.  
+Until then, it takes the edge off a lot of repetitive platform boilerplate.
