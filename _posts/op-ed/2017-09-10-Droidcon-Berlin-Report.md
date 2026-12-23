@@ -12,9 +12,9 @@ If you’ve been following my [Twitter](https://twitter.com/milosmns), you'll ha
 
 ##### Where and how
 
-Droidcon was hosted at CityCube in the outskirts of Berlin's ring area, in a conference building within the Messe Berlin (something like a city Fair). _Fun fact_: Messe Berlin also hosted the [IFA show](https://www.ifa-berlin.com/) there, at the same time as Droidcon, so we got free tickets for IFA too! Wouhouu!
+Droidcon was hosted at CityCube on the outskirts of Berlin's ring area, inside the Messe Berlin exhibition grounds. _Fun fact_: Messe Berlin was hosting the [IFA show](https://www.ifa-berlin.com/) at the same time as Droidcon, so we got free tickets for IFA as well.
 
-There were a lot of different talks, ranging from core Android, IoT, Privacy, to Legal, Marketing and other. All of them were interesting to a different type of audience.
+The talks covered a wide range of topics, from core Android and IoT to privacy, legal, and marketing, with something worthwhile for almost every kind of attendee.
 
 ### Highlights
 
@@ -23,16 +23,16 @@ There were a lot of different talks, ranging from core Android, IoT, Privacy, to
 *Notes about Coroutines*
 {: refdef}
 
-Svetlana’s [talk about Kotlin Coroutines](https://av.tib.eu/media/47755) included a lot of information about the new threading concept in Kotlin and explained a lot of language’s advances in comparison to the last year’s Kotlin release.
+Svetlana’s [talk about Kotlin Coroutines](https://av.tib.eu/media/47755) gave a thorough overview of Kotlin’s new concurrency model and highlighted how far the language had progressed since the previous year’s release.
 
-Another interesting talk was about [Marketing for developers](https://av.tib.eu/media/47756) where Sylwester explained how to get more engagements and have a wider reach within the Android user community. Super insightful.
+Another interesting talk was [Marketing for developers](https://av.tib.eu/media/47756), where Sylwester explained how to earn more engagement and reach a wider audience within the Android community. Super insightful.
 
 {:refdef: style="text-align: center;"}
 ![GDG Lounge](/images/posts/droidcon-lounge.jpeg)
 *The GDG Lounge*
 {: refdef}
 
-We also took quite a few breaks in the GDG lounge, where we always felt welcome. 😬
+We also took quite a few breaks in the GDG lounge, where we always felt welcome.
 
 Danny **live-coded** a couple of great examples of how Kotlin can be used to make your life as a developer easier. Find more information about that in [his talk here](https://av.tib.eu/media/47719).
 
@@ -41,7 +41,7 @@ Danny **live-coded** a couple of great examples of how Kotlin can be used to mak
 *The double rainbow*
 {: refdef}
 
-We also saw a double rainbow on the second day! 😬
+We also caught a double rainbow on the second day.
 
 {:refdef: style="text-align: center;"}
 ![Unit Test Tips](/images/posts/droidcon-unit-tests.jpeg)
@@ -55,7 +55,7 @@ Paulina and Grzegorz showed us [how to write Unit tests using Kotlin](https://av
 *Samsung's showcase*
 {: refdef}
 
-While on the IFA show, we took a stroll through Samsung’s "Infinity Hall" where you could have your face digitalized using Samsung's latest tech. We also touched the famous Galaxy Note 8 for the first time! Lost of fun (and free food) during the IFA show! 😬
+While at the IFA show, we took a stroll through Samsung’s "Infinity Hall", where you could have your face digitized with their latest tech, and we got hands-on with the Galaxy Note 8 for the first time. Lots of fun (and free food) throughout the show.
 
 Last, but not least, [Ralf’s talk about scheduling jobs](https://av.tib.eu/media/47750) was the one that I liked the most, so here’s a photo from that talk showing the jobs library’s API.
 
@@ -64,10 +64,10 @@ Last, but not least, [Ralf’s talk about scheduling jobs](https://av.tib.eu/med
 *Job Scheduling API*
 {: refdef}
 
-The API is so clean and easy to use, it will surely become my go-to job scheduling library in the near future. I might also integrate it into [Silly Android](https://github.com/appifyhub/silly-android), who knows?!
+The API is clean and easy to use, and it looks like a strong candidate for my go-to job scheduling library. I might even integrate it into [Silly Android](https://github.com/appifyhub/silly-android).
 
 ##### Closure
 
-I didn't want the conference to end, but all good things come to an end... but you can get more of the Droidcon atmosphere from their social accounts. All in all, it was super fun.
+I didn't want the conference to end, though you can still catch a glimpse of the atmosphere on their social channels. All in all, it was a great trip.
 
 Droidcon, I'll see you next year!

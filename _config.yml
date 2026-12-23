@@ -19,7 +19,7 @@ author:
 # Hero Settings
 hero:
   title: Search for magic in the ordinary
-  description: A collection of thoughts, stories, ideas
+  description: A collection of thoughts, stories, and ideas
   image: '/images/brand/hero.jpg'
 
 
@@ -27,10 +27,10 @@ hero:
 # Contact Settings
 contact:
   email: hi@milos.marinkovic.xyz
-  description: Get in touch, easily.
+  description: Questions, speaking invitations, or just a quick hello – send a note below.
 
   # NOTE
-  # Norlin theme comes with a contact form built-in. 
+  # Norlin theme comes with a contact form built-in.
   # You can use this form with Formspree (https://formspree.io/) service and get up to 50 submissions for free.
   # Also, you can easily switch to another service if you want.
 

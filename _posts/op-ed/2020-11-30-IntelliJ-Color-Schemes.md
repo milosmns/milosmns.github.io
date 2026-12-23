@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Color Schemes in IntelliJ IDEA (Light and Dark)
-description: A freebie - sharing my color configurations for IntelliJ IDEA editors (code) and the related family of IDEs
+description: Sharing my custom light and dark color schemes for IntelliJ IDEA and other JetBrains IDEs
 date: 2020-11-30 15:00:00 +0100
 image: '/images/posts/light-dark.jpg'
 tags: [op-ed, mac, windows, linux, ide, theme]
@@ -10,15 +10,15 @@ featured: false
 
 #### Motivation
 
-I use Dark and Light modes equally in all my editors and the OS -- **Light** mode during the day and **Dark** mode during the evening and night.
+I use Dark and Light modes equally in all my editors and the OS – **Light** mode during the day and **Dark** mode in the evening and at night.
 
-My thinking here is simple: if the app developers decided to support both themes, to put in the extra work, I'll use both modes to maximize their impact. 🙂
+My thinking here is simple: if the app developers put in the extra work to support both themes, I may as well get the full benefit of both.
 
-I'll be referring to IntelliJ IDEA most of the time, but almost any JetBrains IDE should behave the same way. The color schemes for code I use with **Darcula** and **Default** themes are heavily customized, so I thought my color configurations are worth sharing. They're freebies, see below.
+I'll be referring to IntelliJ IDEA most of the time, but almost any JetBrains IDE should behave the same way. The code color schemes I use with the **Darcula** and **Default** themes are heavily customized, so I thought they might be worth sharing. Both are free to grab below.
 
 ## IDEA 2020.3 Updates
 
-With IntelliJ IDEA's `2020.3` update, I now see a setting to automatically sync the theme with the OS theme. Yes! If you don't have it, my suggestion is to go grab the latest IDE version and check it out.
+IntelliJ IDEA's `2020.3` update introduced a setting to automatically sync the IDE theme with the OS theme. If you don't see it yet, grab the latest IDE version and turn it on.
 
 {:refdef: style="text-align: center;"}
 ![Theme Sync](/images/posts/ide-themes-sync.png)
@@ -43,7 +43,7 @@ Schemes? Themes? It's confusing.
   - **Themes** refer to window coloring, buttons, icons, etc.
   - **Color Schemes** refer to code and editor coloring, like class names, comments, basic types, etc.
 
-Whether you're using **Darcula** (dark) or IDEA's **Default** (light) theme, your code editor is set up with a default **code** color scheme for that mode. You can spice up your editor appearance. 🔥
+Whether you're using **Darcula** (dark) or IDEA's **Default** (light) theme, your code editor ships with a default **code** color scheme for that mode – and it's easy to swap it for something sharper.
 
 My personal dark and light color schemes (for code editors) are available for download as a `.zip` at:
 

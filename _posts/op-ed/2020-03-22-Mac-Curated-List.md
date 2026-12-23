@@ -12,7 +12,7 @@ featured: true
 
 In short, I have a set of tools that I've grown accustomed to and really rely on. Without these tools, I *feel* significantly less productive – whether that's real or just a perception.
 
-This post is more of a reminder-guide for myself. It will be subjective, potentially outdated, or not as useful to you as it is to me. It's curated list of all the Mac tools I use, with some additional good new discoveries worth trying out.
+This post is more of a reminder-guide for myself. It will be subjective, potentially outdated, or not as useful to you as it is to me. It's a curated list of all the Mac tools I use, plus a few newer discoveries worth trying out.
 
 -----
 
@@ -28,8 +28,7 @@ This post is more of a reminder-guide for myself. It will be subjective, potenti
   - An advanced app switcher? [AltTab](https://alt-tab-macos.netlify.app/)
   - Interested in using multiple AI tools at the same time? [AnythingLLM](https://anythingllm.com) is great at that!
   - ~~Clipboard manager? [Copy Clip](https://fiplab.com/apps/copyclip-for-mac)~~ &nbsp; Raycast has it built-in!
-  - ~~Tracking your project time? **Clockify**~~ &nbsp;
-**`SAY 'NO' TO TIME TRACKING.`**
+  - ~~Tracking your project time? **Clockify**~~ &nbsp; **Just say no to time tracking.**
 
 {:refdef: style="text-align: center;"}
 ![Productivity](/images/posts/curated-mac-productivity.png)
@@ -58,7 +57,7 @@ This post is more of a reminder-guide for myself. It will be subjective, potenti
   - A fast, simple, local, native terminal emulator? [Ghostty](https://ghostty.org)
   - Managing persistent terminal sessions or agents across multiple machines? [Rex](https://superlogical.com/rex)
   - A feature-complete AI coding harness? [Oh My Pi (omp.sh)](https://omp.sh)
-  - A professional, advanced IDE for iOS and macOS development? &nbsp; **Sorry, you're stuck with XCode** 😬
+  - A professional, advanced IDE for iOS and macOS development? &nbsp; **Sorry, you're stuck with Xcode.**
   - Using JetBrains code editors? [Toolbox](https://www.jetbrains.com/toolbox-app/) is great for configuring IDE versions, syncing user settings, and managing command line tools
 
 {:refdef: style="text-align: center;"}
@@ -86,11 +85,11 @@ This post is more of a reminder-guide for myself. It will be subjective, potenti
 
 ### 📱 &nbsp; iOS Companions
 
-Many of the tools above also have great iOS companion apps that keep my workflow seamless across Mac, iPhone, and iPad:
+Many of the tools above also have great iOS companion apps that keep my workflow consistent across Mac, iPhone, and iPad:
 
   - [Rex](https://superlogical.com/rex) – pick up your persistent terminal and agent sessions right from your phone
   - [Yosei](https://yosei.app) – full Mac desktop on your iPhone or iPad with native touch and audio
-  - [Tailscale](https://tailscale.com) – seamless access to your private mesh network on the go
+  - [Tailscale](https://tailscale.com) – direct access to your private mesh network on the go
   - [PiPifier](https://github.com/arnoappenzeller/PiPifier) – Picture-in-Picture for Safari videos on iOS too
   - [Bitwarden](https://bitwarden.com) & [NordPass](https://nordpass.com) – synced passwords and passkeys everywhere
   - [NordVPN](https://nordvpn.com) – fast, reliable VPN on mobile

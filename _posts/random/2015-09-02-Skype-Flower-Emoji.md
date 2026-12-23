@@ -18,4 +18,4 @@ You can get it with shorthands `(F)`, `(f)` and `(flower)`.
 {: refdef}
 
 So... the flower grows from a seed, while the old one fades away?  
-What’s going on over there? LOL 😆
+What’s going on over there?

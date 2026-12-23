@@ -10,9 +10,9 @@ featured: false
 
 #### Why this?
 
-Due to the circumstances that unfolded over the past 3 months, I had to replace and set up my work laptop 4 times… from scratch. It's seriously annoying to go through the same setup every time, and it's easy to forget a lot of setup steps. That's why I wanted to be smart and take notes to remind myself about all the little things I have to repeat during setups. The goal is to have the same work environment on each new machine.
+Due to a series of hardware swaps over the past three months, I had to set up my work laptop from scratch four times. Repeating the same process gets old fast, and it's easy to miss small configuration details. I started keeping notes on everything I tweak on a fresh machine so I can reproduce the same environment reliably.
 
-This post is exactly that – a checklist for me, but also a buide for you – and you're welcome to steal some of these ideas (I stole many myself). 😬
+This post is that checklist – a reference for me, and a guide you're welcome to borrow from (I borrowed plenty of these ideas myself).
 
 ## Keyboard Setup
 
@@ -45,7 +45,7 @@ Let's make things easy first.
 
 #### Homebrew
 
-How would setting up a development environment on a Mac without [Homebrew](https://brew.sh) work?? It's the "unofficial Mac package manager", and without it, managing your installations becomes super inconvenient.
+Setting up a development environment on a Mac without [Homebrew](https://brew.sh) is painful. It's the unofficial Mac package manager, and without it, installing and updating developer tools quickly becomes tedious.
 
 You should check the project's homepage for the latest installation instructions.
 Here's what I did from my Terminal:
@@ -69,15 +69,15 @@ $ echo $0      # should output: -zsh
 
 If it's there, skip to the next section.
 
-If you're not getting `zsh` there, you'll probably want to install and set up Z-Shell now. Your default is probably Bash (`/bin/bash`). This Shell was the default before MacOS Catalina. With the Catalina release, Apple switched to a new default: Z-Shell. You'll anyway still have your basic shells available in case you need them – `/bin/bash` and `/bin/sh` – but [here are some reasons](https://github.com/hmml/awesome-zsh) for why `zsh` is better than `bash` and `sh`.
+If you're not getting `zsh` there, you'll probably want to install and set up Z-Shell now. Your default is likely Bash (`/bin/bash`), which macOS shipped with prior to Catalina before switching to Z-Shell. Both `/bin/bash` and `/bin/sh` remain available whenever you need them, and [here are some reasons](https://github.com/hmml/awesome-zsh) why `zsh` is a better daily driver.
 
-Convinced yet? Good! Now, to install `zsh` using Homebrew:
+To install `zsh` using Homebrew:
 
 ```console
 $ brew install zsh
 ```
 
-Super simple, right? Homebrew is awesome. [Check out Homebrew's author](https://twitter.com/mxcl/status/608682016205344768) on socials too.
+It's worth [following Homebrew's author](https://twitter.com/mxcl/status/608682016205344768) as well.
 
 After installing Z-Shell, you can set it as your default shell. If you already see Z-Shell in your path (run `which zsh` to check), you can set it as default like so:
 
@@ -106,9 +106,9 @@ Downloading from the official website works, although it's easier to maintain th
 $ brew install --cask sublime-text
 ```
 
-Pro tip #1: after installing, open Sublime Text and choose the `Adaptive` theme from the settings.
+After installing, open Sublime Text and switch to the `Adaptive` theme in settings.
 
-Pro tip #2: you'll also get a `subl` command-line helper:
+You'll also get a `subl` command-line helper:
 
 ```console
 $ # How to open a file
@@ -156,7 +156,7 @@ $ pwd
 
 **2. [RipGrep](https://github.com/BurntSushi/ripgrep)**
 
-This tool provides really fast text search. Like, reeeeally fast.
+This tool provides remarkably fast text search.
 
 {:refdef: style="text-align: center;"}
 ![RipGrep](/images/posts/mac-setup-ripgrep.png)
@@ -214,7 +214,7 @@ demo.github.io/robots.txt
 
 **5. [SD](https://github.com/chmln/sd#macos)**
 
-Unix's default [`sed`](https://www.gnu.org/software/sed/manual/sed.html) (stream editor) is… well… people sometimes complain about its usability. 😝 And this tool, `sd`, is an arguably better alternative. It's more intuitive and has better defaults.
+Unix's default [`sed`](https://www.gnu.org/software/sed/manual/sed.html) (stream editor) is notoriously awkward to use. `sd` is a cleaner alternative with intuitive syntax and sensible defaults.
 
 Removing chars and whitespace looks like this:
 
@@ -267,13 +267,13 @@ Lightweight, open-source container runtime for macOS, alternative to Docker Desk
 
 **12. [Terraform](https://www.terraform.io) & [Helm](https://helm.sh)**
 
-For managing infrastructure-as-code or Kubernetes deployments
+For managing infrastructure-as-code or Kubernetes deployments.
 
 ## The Terminal
 
 Terminal is the main dish of this guide! I used to recommend iTerm2, but I've since moved on to faster, more modern options.
 
-In the age of AI agents, [Rex](https://superlogical.com/rex) (and **Rex Server**) has become a **must-have** for me. Built around `libghostty` with a built-in multiplexer, Rex keeps your terminal sessions, tabs, and panes alive across app restarts, disconnects, and reboots. When you're running multiple coding agents across local and remote machines, being able to detach, switch devices (Mac, Windows, iPhone/iPad, or other Linux servers), and pick up right where every agent left off is a game-changer:
+In the age of AI agents, [Rex](https://superlogical.com/rex) (and **Rex Server**) has become a **must-have** for me. Built around `libghostty` with a built-in multiplexer, Rex keeps your terminal sessions, tabs, and panes alive across app restarts, disconnects, and reboots. When you're running multiple coding agents across local and remote machines, being able to detach, switch devices (Mac, Windows, iPhone/iPad, or other Linux servers), and pick up right where every agent left off makes a huge difference:
 
 ```console
 $ brew install --cask rex-app
@@ -359,7 +359,7 @@ My main go-to AI tool for engineering work is [Oh My Pi (`omp.sh`)](https://omp.
 ### Other tips
 
 - Check for discounts at [Humble Bundle](https://www.humblebundle.com) and [Stack Social](https://www.stacksocial.com/)
-- Migrating your scripts? I use a dedicated `~/Scripts` directory to store all of my scripts – way I can backup and restore easily
-- Migrating XCode configurations? It's currently stored in `~/Library/Developer/Xcode/UserData`, including the key mappings and color configurations
+- Migrating your scripts? I keep all of mine in a dedicated `~/Scripts` directory – that way I can back them up and restore them easily.
+- Migrating Xcode configurations? They're stored in `~/Library/Developer/Xcode/UserData`, including key mappings and color schemes.
 
-I recommend to also check out my [Curated list of Mac tools](/2020/03/22/Mac-Curated-List) for other ideas!
+I also recommend checking out my [Curated list of Mac tools](/2020/03/22/Mac-Curated-List) for other ideas.

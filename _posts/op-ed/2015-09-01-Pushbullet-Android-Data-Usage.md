@@ -10,7 +10,7 @@ featured: false
 
 **[Pushbullet](https://www.pushbullet.com)** is an Internet service that allows you to sync your phone’s notifications to your desktop computer (and even to other mobile devices), send SMS messages from your desktop, and share links/text/images from one device to another. It has been one of my favorite apps.
 
-I’ve been using Pushbullet for months, but now I noticed something and have to say that I'm concerned about the amount of cellular data this app uses on my phone. Here is the screenshot from my app:
+I’ve been using Pushbullet for months, and I recently noticed how much cellular data it uses on my phone. Here is the screenshot from my app:
 
 {:refdef: style="text-align: center;"}
 ![App Config](/images/posts/pushbullet-app-config.png)
@@ -24,7 +24,7 @@ And here's the main app:
 *Pushbullet Main App*
 {: refdef}
 
-As you can see, there's nothing extraordinary going on there. I started having concerns when I (accidentally) went into data usage for Pushbullet to see what caused the system warning... and I was surprised to find that Pushbullet was in the first place in terms of data usage, with a whopping 51 MB of data in just 15 days! That’s crazy, right?! Apps don't waste that much data nowadays...
+As you can see, there's nothing unusual in that setup. I got concerned when I checked Android's data usage screen after a system warning and found Pushbullet sitting at the top of the list, having burned through 51 MB of cellular data in just 15 days. For an app mostly syncing small notifications, that's hard to justify.
 
 {:refdef: style="text-align: center;"}
 ![Shock](/images/posts/reaction-shock.gif)
@@ -47,8 +47,8 @@ Wi-Fi usage is even worse:
 
 #### Next steps
 
-I’ve written an email to their team to see what’s going on. Being an engineer myself, I could easily sniff out what data it’s transmitting (and where), but I’ll wait the official explanation from the developers...
+I’ve written to their team to ask what’s going on. I could inspect the traffic myself to see what it’s transmitting and where, but I’d rather wait for an official explanation from the developers first.
 
-Synchronizing a few lines of text across 3 devices I use shouldn't accumulate to around 220 MB of data. Something is fishy here, and if I don’t get any updates soon, I’ll post the sniffed data at a later date.
+Synchronizing a few lines of text across three devices shouldn’t add up to roughly 220 MB of data. Something is clearly off here, and if I don’t hear back soon, I’ll capture the traffic and share what I find in a follow-up.
 
-Best of luck with investigations!
+Good luck to the team digging into this.

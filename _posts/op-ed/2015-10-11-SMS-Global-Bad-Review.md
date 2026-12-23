@@ -10,21 +10,21 @@ featured: false
 
 #### Where I'm coming from
 
-I use my computer a lot. In fact, I have a bunch of different computers (laptops, desktops, servers) and my job requires me to be connected more or less all the time. That being said, I've been searching for a way to sync all of my data across my machines: stuff like SMS, calls, apps... basically everything. Most of the things I need can be done easily using some kind of fancy new app or a new service.
+I work across several machines (laptops, desktops, servers), and my job requires staying connected most of the time. Because of that, I've been looking for a reliable way to sync messages, calls, and notifications across devices. Most of that is easy to cover with existing apps or services.
 
-I decided to give it a shot through custom scripting and using **SMS Global**. This is the experience I had.
+For SMS, I decided to try custom scripting on top of **SMS Global**. Here is how that went.
 
 ### In the beginning...
 
-I created an account on [SMSGlobal](https://www.smsglobal.com) a few months ago because I needed a service to send SMS from, even when I’m away from my phone (in a different country or just need a custom “From" header in the message). SMS Global promised to give me all of that for a fee.
+I created an account on [SMSGlobal](https://www.smsglobal.com) a few months ago because I needed a service to send SMS messages when I’m away from my phone, whether I’m traveling abroad or need a custom "From" header. SMS Global advertised all of that as a paid service.
 
-I paid quite a few bucks for the service (keep in mind that they now have my credit card and personal data). I tested the service on a few networks, and **there were problems**. I couldn’t set the “From” header properly for all SIM providers worldwide. It worked only for one of the 5 telcos I tested with. Instead of at least setting my name as the sender, they set some strange foreign number that just confused people...
+I loaded credit onto the account, handing over my credit card and personal details in the process. When I tested the service across five mobile carriers, **it failed right away**. The custom "From" header worked on only one of the five networks. On the other four, instead of passing through my sender name, it substituted an unfamiliar foreign number that confused recipients.
 
-There we go, disappointment #1.
+Issue #1.
 
 ### More problems
 
-I wrote to their support about this issue, and they told me that they can’t do anything. The response came 2 weeks too late, of course. That's my disappointment #2. Even though I felt like they stole my money and misled me into believing that their service is truly "global", I stopped complaining about this issue and also stopped using the service for a while.
+I contacted support about the carrier failures. Their reply arrived two weeks later with a simple answer: there was nothing they could do. Issue #2. Given how broadly they advertised global delivery, it was hard to take seriously, so I dropped the ticket and set the account aside for a while.
 
 {:refdef: style="text-align: center;"}
 ![The problem is me](/images/posts/reaction-my-problem.gif)
@@ -37,50 +37,50 @@ A few weeks had passed (maybe even months?), and I needed to check in again and 
 *Broken, non-responsive layout*
 {: refdef}
 
-Some problems I notice being here:
+A few immediate UX problems stand out:
 
-  - I can’t possibly know the actions these red icons perform
-  - The apology is not accepted. Tell me what exactly is wrong!
-  - The menu button is not working at all (I'm on the latest Chrome and the latest Android OS)
-  - A huge space-eating warning on the top about a mysterious threshold, one that I did not set myself
+  - There is no way to tell what the unlabeled red icons do
+  - A generic apology without an explanation doesn't help; tell me what actually went wrong
+  - The menu button does not respond at all (on the latest Chrome and Android)
+  - A massive banner at the top warns about a threshold I never configured
 
-Disappointment #3. Moving slowly into anger. So we have a meaningless message... fine, let’s see what’s on the bottom.
+Issue #3. With no actionable message at the top of the page, I scrolled down to see what was at the bottom.
 
 {:refdef: style="text-align: center;"}
 ![Random errors](/images/posts/sms-global-error.png)
 *Random coded error*
 {: refdef}
 
-Wow, ok. Let’s analyze that too.
+Let’s unpack what this error screen is actually showing:
 
-  - **Access denied**: it means that I did log in? But I can see my name using the mysterious human icon... still, I can’t access the home page?
-  - **MVC**: Model View Controller, a popular concept in software engineering? Seeing this means that there is no message to display, so the server just pumps out the error directly from the program. Really concerning to see in this day and age
-  - **default.messaging.send-to-number**: I am guessing that this is the page I can’t access? Who knows...
+  - **Access denied**: The navigation bar displays my account name under the profile icon, so authentication succeeded, yet I lack permission to view my own home page.
+  - **MVC**: Exposing framework internals directly to end users usually means an unhandled error surfaced straight from the application layer with no proper error handling or user-facing message.
+  - **default.messaging.send-to-number**: Presumably an internal route or permission key, completely meaningless to a customer.
 
-This makes no sense to me. I'm getting stressed. Let's see what else... I try to find the support button on a non-working page. It takes like 5 minutes, and I build user interfaces for a living.
+Next, I tried to reach support from a half-broken mobile layout. Finding the support link alone took about five minutes, and I build user interfaces for a living.
 
-Disappointment/Annoyance #4: on the support page, it took me 3 more minutes to find the login button. Why do I need to log in? Well, because they logged me out again for some reason, of course. I wrote about the problem, explaining that I have money in that account. Not that I care about getting my money back (it's not millions), but it’s just annoying that they don’t want to give me any information except the dumb coded messages! It's like talking to the Google Play Console support.
+Issue #4: Once I reached the support portal, it took another three minutes to locate its login button, because the site had already signed me out again. I submitted a ticket explaining the lockout and noting that I still had a balance on the account. The amount itself wasn't life-changing, but locking out a paying customer with raw internal error codes and zero explanation is poor engineering and worse customer experience. It felt a lot like dealing with Google Play Console support.
 
 ### Final phases
 
-I got a response (2 more weeks later)!
+Two more weeks later, a reply finally arrived.
 
 Here it is:
 
 {:refdef: style="text-align: center;"}
 ![Bad email response](/images/posts/sms-global-email.png)
-*Terrible customer support*
+*Support's first response*
 {: refdef}
 
-Annoyance/Frustration #5: wow, I have to call them?! Call them, on the phone, which is btw in a different country code. NO. I ask again about the issue, they should explain the problem just as easily over email.
+Issue #5: To learn why my account was locked, I was told to make an international phone call. For a software service with an active email thread already open, that is an unreasonable barrier. I replied and asked them to explain the issue over email instead.
 
-The second answer was totally ridiculous. But they can communicate over email after all. They said that I was using an "unfamiliar" name in the “From” header, which then blocked my account without telling me. Wow. Just wow. Frustration #6. **Of course I used a different name!** That's the point, isn't it?! When I write messages to my mom, she knows who it is. But when writing to a customer or syncing data to another server, how the hell would the other side know who is writing and about what?! Sometimes I need to write the company/project name to some people, and first name to other people, even nickname to some. This is what they were selling in the first place.
+Their second reply proved they could communicate over email after all, and the explanation was worse than the delay. Issue #6: My account had been silently suspended because I used an "unfamiliar" value in the "From" header. **Using a custom sender name was the entire reason I signed up.** When I text family, they recognize my number; when I message customers or send alerts from a server, the sender field needs to identify the project, company, or context. Silently blocking a paying account for using an advertised feature, with no notification email and no actionable message in the UI, is a glaring product failure.
 
 #### Conclusions
 
-First they don’t know what’s wrong and I need to call them, then suddenly they know everything. Then they know contents of all of my messages? Wow. How far does this go?! And the service isn’t even working for me properly. I complained again saying that I want my account removed immediately, deleting all of my data from their servers (as it is clearly not encrypted). I also want my money back, it's literally fraudulent behavior!
+The contradictions spoke for themselves. First, support claimed they needed a phone call to look into the block; once pushed, they immediately knew the exact cause over email. Having lost trust in how they handled both my account and my data, I asked them to close the account, delete my information, and refund the remaining balance for a service that had never worked as advertised.
 
-And it’s not like they are having [amazing reviews](https://www.productreview.com.au/listings/smsglobal). They desperately need new, satisfied customers. And failed, again. Their last reply was the best: (Frustration #7) after everything that happened, they told me to delete the account from the home page when I log in... the home page, THAT'S NOT WORKING FOR ME! Damn it.
+Looking at their [public reviews](https://www.productreview.com.au/listings/smsglobal), my experience wasn't an outlier. You would expect a company with that reputation to treat customer recovery seriously. Instead, their final reply delivered Issue #7: after a month of tickets about being locked out of my dashboard, they instructed me to log in and delete the account from the home page. The exact page that had been throwing `Access denied` since day one.
 
 {:refdef: style="text-align: center;"}
 ![Angry reaction](/images/posts/reacion-crazy.gif)
