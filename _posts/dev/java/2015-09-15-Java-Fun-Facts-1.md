@@ -8,6 +8,8 @@ tags: [dev, software, jvm]
 featured: false
 ---
 
+_Note: Written in 2015 using simple `System.nanoTime()` runs without JIT warmup or JMH, so treat these numbers as a quick cold-start experiment from that era rather than a steady-state benchmark._
+
 #### Investigation
 
 Do you know how quick or slow different `for` loops are on a standard Java Virtual Machine?
@@ -99,6 +101,6 @@ Elapsed2: 59375177 ns
 Elapsed3: 90220306 ns
 ```
 
-These indicate that the `for-i` loop without the list size check (loop number) is the fastest one by far, approximately **40% quicker** than others from this example.
+In these runs, the `for-i` loop without the list size check (Loop 2) came out fastest by far, approximately **40% quicker** than the others in this example.
 
 I found this quite surprising, given that in each case the list was an `ArrayList`. I'm going to do some more experiments on Java performance topics to see what else I can find.

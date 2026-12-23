@@ -131,6 +131,6 @@ Loop with iterator: 86,909,725ns, character count: 19,000,000. Time per characte
 Loop with list iterator: 85,995,007ns, character count: 19,000,000. Time per character is 4.526ns.
 ```
 
-It seems like we have the same result as before with `for` loops. The regular `while` loop with a predefined iteration length is much faster - approx. **40% faster** than other loops.
+We see the same pattern as with `for` loops: in this run, the regular `while` loop with a cached length came out roughly **40% faster** than the others.
 
-The strange thing here was that the good-old `while-i` loop was the slowest one! Even the iterators performed better... not sure what to think.
+What surprised me most was that the standard `while-i` loop finished slowest, even behind both iterators.
