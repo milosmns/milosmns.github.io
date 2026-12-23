@@ -1,16 +1,16 @@
 ---
 layout: post
 title: Ubuntu · Installing Themes
-description: Install Ubuntu desktop themes from a PPA, add Unity Tweak Tool, and apply themes, icons, cursors, fonts, and window decorations.
+description: Install Ubuntu desktop themes from a PPA, add GNOME Tweak Tool, and apply GTK and Metacity themes from the UI or Terminal.
 date: 2015-08-27 15:00:00 +0100
 image: '/images/posts/ubuntu.jpg'
 tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
+_Note: Written for Ubuntu 12.04 in 2015. The `upubuntu-com/gtk3` PPA, `gnome-tweak-tool` package name, and `gconftool-2`/Metacity commands are obsolete on modern Ubuntu releases._
 
-As this is a somewhat advanced topic, you should probably be using Ubuntu for a while before trying to do something like installing new themes. You can download many official Ubuntu themes from all around the web, but these ones below are some of my favorites. And to be clear, there are many themes that I really hate though. 😃
+Customizing desktop themes is a slightly more involved topic, so it helps to be comfortable with Ubuntu before diving in. You can find plenty of Ubuntu themes around the web, though quality varies widely; the ones below are some of my favorites.
 
 Take a look at this snapshot of the Boomerang theme.
 
@@ -31,7 +31,7 @@ sudo apt-get install gnome-tweak-tool
 
 ## Theme installation
 
-Your repositories are updated now, you can proceed to the theme installation. To install the Boomerang theme, run this:
+With your repositories updated, you can proceed to theme installation. To install the Boomerang theme, run this:
 
 ```bash
 sudo apt-get install boomerang
@@ -39,13 +39,13 @@ sudo apt-get install boomerang
 
 Now you need to set it as your current theme.
 
-Go to **Gnome Tweak Tool** (from the Lens menu). Open **Advanced settings**, and choose the theme in there. There is another option -- to set this theme from the Terminal if you prefer that:
+Open **Gnome Tweak Tool** (from the Lens menu), go to **Advanced settings**, and select the theme there. Alternatively, you can apply the theme from the Terminal:
 
 ```bash
 gsettings set org.gnome.desktop.interface gtk-theme 'Boomerang'> gconftool-2 --set --type string /apps/metacity/general/theme 'Boomerang'
 ```
 
-To set a different variant -- Boomerang-Deux theme -- run this:
+To set a different variant (Boomerang-Deux), run this:
 
 ```bash
 gsettings set org.gnome.desktop.interface gtk-theme 'Boomerang-Deux'> gconftool-2 --set --type string /apps/metacity/general/theme 'Boomerang-Deux'

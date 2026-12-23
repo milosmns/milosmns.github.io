@@ -8,13 +8,11 @@ tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
-
-_Note: This works for Oracle's Java installed through an external repository (you can the find instructions here on the site). Do your own search for other installations._
+_Note: Written for Ubuntu 12.04 and Oracle Java 7 in 2015. Setting `JAVA_HOME` in your shell profile works the same way on modern Ubuntu, though the JVM path will differ depending on the JDK version and distribution you install._
 
 ### Installation for Bash
 
-First you need to edit your Unix user's config file that contains your environment variables and your access path. My editor is Sublime Text (find installation on the site here). Any other editor that supports command line is fine as well (like GEdit, nano, vim, etc).
+First, edit your user's shell configuration file where environment variables and your `PATH` are defined. I use Sublime Text (installation steps are elsewhere on this site), though any editor you can launch from the command line works just as well (such as gedit, nano, or vim).
 
 By default, your Ubuntu comes with `bash`. Open a file called `.bashrc` in your Home directory:
 
@@ -29,13 +27,13 @@ JAVA_HOME=/usr/lib/jvm/java-7-oracle
 export JAVA_HOME
 ```
 
-Shorter version is:
+A shorter version is:
 
 ```bash
 export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 ```
 
-but this doesn't work on all versions of Bash. When done editing, save the file and re-source the config files:
+but this doesn't work on all versions of Bash. When done editing, save the file and re-source the config file:
 
 ```bash
 source ~/.bashrc
@@ -55,4 +53,4 @@ sudo reboot now
 
 #### Z-Shell
 
-In case you're using `zsh` instead of `bash`, your config file will be `~/.zshrc` instead -- but since you have z-shell you probably already know that.
+If you're using `zsh` instead of `bash`, edit `~/.zshrc` instead (though if you're running Zsh, you probably already know that).

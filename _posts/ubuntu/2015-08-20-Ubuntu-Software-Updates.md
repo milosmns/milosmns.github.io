@@ -8,9 +8,9 @@ tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
+_Note: Written for Ubuntu 12.04 in 2015. The core `apt-get` commands still work on modern Ubuntu (alongside the newer `apt` CLI), though GUI menu names and default source file paths have changed._
 
-When you have installed an Ubuntu system, it has some pre-configured update settings built-in. This means that it will [try to] update itself from time to time and you don’t need to touch anything. But as most Ubuntu users do, you probably want some control over this by opening the Update Manager (system program that manages updates) and change some of the settings. Most importantly, you can change which updates are needed (universe, multiverse, main, etc.) and which software distributor sites to contact when searching for updates. Those settings should be in a separate tab of the Update Manager.
+A fresh Ubuntu installation comes with pre-configured update settings built in, so it checks for and installs updates periodically without you touching anything. Most Ubuntu users eventually want more control, which you can get by opening the Update Manager (the system tool that manages updates) and adjusting its settings. Most importantly, you can choose which repository categories to enable (main, universe, multiverse, etc.) and which download mirrors to contact when checking for updates, typically under a separate tab in the Update Manager.
 
 More interestingly, you can change the software sites from the Terminal too, and the configuration is located here:
 
@@ -18,7 +18,7 @@ More interestingly, you can change the software sites from the Terminal too, and
 /etc/apt/sources.list
 ```
 
-When you change the software sources list programatically, for example via the `add-apt-repository` command, or manually by altering the contents inside of the mentioned file, you must update the repository cache. It's kind of a local storage that Ubuntu uses to contact every repository and check which software it contains (as well as package versions).
+When you change the software sources list programmatically (for example, via `add-apt-repository`) or manually by editing that file, you must update the repository cache. It's a local index where Ubuntu tracks the packages and versions available from each configured repository.
 
 Simply put, your system has information on what is currently updatable and what is currently available for installation, and this information is stored in a database somewhere on your machine.
 
@@ -30,7 +30,7 @@ So, the full command for updating the software list:
 sudo apt-get update
 ```
 
-The `apt-get` command is a command from the Ubuntu's package manager and most likely won’t be available on other Linux systems. On newer versions, it's just `apt`.
+The `apt-get` command comes from Debian/Ubuntu's package manager and won't be available on non-Debian Linux distributions. On newer Ubuntu versions, you can use the shorter `apt` command instead.
 
 Anyway, when you have updated that availability database using `update`, you will be able to install and update any programs available in the repositories your system is monitoring. You can install a program using this command:
 
@@ -44,15 +44,15 @@ If you need to upgrade **all** programs that are installed on your machine and a
 sudo apt-get upgrade
 ```
 
-This will actually upgrade the software packages and download new versions of the software you previously installed through `apt`. After running, you should now have all the latest updates. If you want even more programs updated (like system programs and even OS), you can use this command:
+This upgrades your installed software packages and downloads new versions of packages managed through `apt`. Once it finishes, you'll have the latest updates. If you also want core system and OS packages upgraded (including dependency changes), run:
 
 ```bash
 sudo apt-get dist-upgrade
 ```
 
-This goes without saying... but make sure everything is **backed up** before meddling with your software packages.
+It goes without saying, but make sure everything is **backed up** before meddling with your system packages.
 
-Ok, so you ran the other commands, everything is now up to date. The process was taking quite some time... but finally it's done, and you can now remove the obsolete packages and programs using this command:
+Once those updates finish, you can remove obsolete packages that are no longer needed with:
 
 ```bash
 sudo apt-get autoremove
@@ -66,9 +66,9 @@ You can try to delete these using:
 sudo apt-get autoclean
 ```
 
-### To recap...
+### To recap
 
-Basically, your Ubuntu has several commands that you can run to get your system updated and cleaned up afterwards. To force upgrading and suppress those annoying `y/n` questions, you can add a `-y` modifier to the end of each command. You can also join commands by using the `&&` operator, which would make the whole "update + cleanup" sequence look like this:
+Ubuntu gives you a small set of commands to update and clean up your system. To accept prompts automatically and skip the `y/n` confirmations, pass the `-y` flag to each command. You can also chain them with `&&` so the full update-and-cleanup sequence runs in one go:
 
 ```bash
 sudo apt-get update && \
@@ -80,4 +80,4 @@ sudo apt-get autoclean -y
 
 You can eventually put this in a bash script and then configure the script to be runnable from the Terminal. You can do a quick search on the site here to see how to run scripts.
 
-Just note what each of the commands does... for example, you probably don't want to `dist-upgrade` on each run of this snippet.
+Just note what each command does: for example, you probably don't want to run `dist-upgrade` every time you execute this snippet.

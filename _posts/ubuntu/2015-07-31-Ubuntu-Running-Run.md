@@ -8,34 +8,33 @@ tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
+_Note: Written for Ubuntu 12.04. The `chmod` and `./` steps remain the same on modern Ubuntu, though the display-manager commands at the end use older init syntax (modern Ubuntu uses `systemd` / `systemctl`)._
 
-Running and executing `.run` files is essentially the same as running `.sh` files.  
-Start up your Terminal.
+Running `.run` files works essentially the same way as running `.sh` files.
 
-To allow the system to run the .run file, go into the directory where the file is located, then run this:
+Open the Terminal, navigate to the directory containing the `.run` file, and mark it as executable:
 
 ```bash
 chmod +x file-name.run
 ```
 
-Now that file is executable. To execute it, run:
+Now run it directly:
 
 ```bash
 ./file-name.run
 ```
 
-Since your .run file is probably a pre-built program, you should try running it first without admin privileges (without the `sudo` prefix command), and only then (in case of failure) run it with `sudo` again.
+Because a `.run` file is typically a pre-built installer or binary, try running it without administrator privileges first, and only re-run it with `sudo` if it fails due to missing permissions.
 
 ### More tips
 
-I encountered some failures when executing .run files, like interface not opening up or my Terminal freezing. If you encounter these, you can try to stop your system's `x-server` service with this command:
+Occasionally a `.run` installer (such as a graphics driver) can fail to open its UI or freeze the Terminal while the desktop environment is running. On older Ubuntu releases, you could stop the X server first with:
 
 ```bash
 sudo /etc/init.d/gdm stop
 ```
 
-... or, if you have a newer system (like 12.04 LTS or later) you can try this command:
+Or on Ubuntu 12.04 LTS and similar Upstart-based releases:
 
 ```bash
 service gdm stop

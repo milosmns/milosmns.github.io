@@ -10,33 +10,33 @@ featured: false
 
 _Note: This was tested on 12.04, but should work for later versions as well._
 
-Open the Terminal. Make sure you know your file’s name and its location.Let’s say the name is `filename.sh` and it’s in the current directory you’re looking at. 
+Open the Terminal and make sure you know your script's name and location. Let's assume the file is `filename.sh` and it's in your current directory.
 
 Remember, you can change the directory using the `cd` command. `cd myfolder` would get you into the `myfolder` directory.  
 You can check your current directory using the `pwd` command, and list all files inside it using the `ls` command.
 
-Your Shell file might still be a non-executable file. Either way, it's safe to make it executable again:
+Your shell script may not have execute permissions yet. Making it executable is safe even if it already is:
 
 ```bash
 chmod +x filename.sh
 ```
 
-... or if you need admin privileges to do so, then just add `sudo` in front, like this:
+Or, if you need administrator privileges to change its permissions, prefix the command with `sudo`:
 
 ```bash
 sudo chmod +x filename.sh
 ```
 
-Now your file has the ability to be launched from the folder or from the Terminal. If you want to launch it from the Terminal, type in the following command:
+Now the script can be run from the file manager or the Terminal. To run it from the Terminal, use:
 
 ```bash
 sh filename.sh
 ```
 
-... or using the current folder prefix (dot & slash):
+Or run it directly using the current-directory prefix (`./`), which respects the script's `#!/...` shebang line:
 
 ```bash
 ./filename.sh
 ```
 
-Again, if you need administrator privileges for the operation or something fails, you can just add the `sudo` prefix in front.
+If the script fails due to missing permissions, run it again with `sudo` in front.

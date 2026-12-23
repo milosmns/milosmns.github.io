@@ -8,7 +8,7 @@ tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
+_Note: Written for Ubuntu 12.04 (Unity) in 2015. Ubuntu removed the Unity systray whitelist in 13.04 and later moved to GNOME Shell._
 
 By default, not all programs are allowed to show their icons in the top status bar (also sometimes called menu bar). We can fix that.
 
@@ -18,12 +18,12 @@ When done, go to [Florian's site](https://www.florian-diesch.de/software/unsetti
 
 When installed, you can open the Lens menu, and look for **Unsettings**. Open it, and go to the **Panel** menu. You will see an editable list of items there.
 
-On the top of that list, add the following line:
+At the top of that list, add the following line:
 
 ```bash
 all
 ```
 
-To apply the changes, click on the cogwheel icon. I know, it makes no sense that the cogwheel icon means “save”. 😃
+To apply the changes, click the cogwheel icon. I know, it makes no sense that a cogwheel icon means “save”.
 
 Finally, close the program, and try opening a program that uses the status bar (for example, _Skype_ does it). Skype’s icon should now appear near the clock and date.

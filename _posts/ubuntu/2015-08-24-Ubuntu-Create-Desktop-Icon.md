@@ -8,11 +8,11 @@ tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
+_Note: Written for Ubuntu 12.04 in 2015. `gnome-desktop-item-edit` was later removed from `gnome-panel`, so on modern Ubuntu custom launchers are created as `.desktop` files directly._
 
-It's best to make sure you have the latest system updates first (just in case). You can search on steps to update your system on this site.
+It's best to make sure you have the latest system updates first (just in case). You can search for steps to update your system on this site.
 
-When you've updated your system, all latest software repositories should be indexed -- so, you can now install the program that creates desktop icons by typing (or copying) this in your Terminal:
+Once your system is updated and the latest software repositories are indexed, install the tool that creates desktop icons by running this in your Terminal:
 
 ```bash
 sudo apt-get install --no-install-recommends gnome-panel

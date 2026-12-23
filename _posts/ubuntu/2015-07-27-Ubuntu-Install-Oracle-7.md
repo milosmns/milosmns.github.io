@@ -8,7 +8,7 @@ tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
+_Note: Written for Ubuntu 12.04 in 2015. The WebUpd8 Java PPA has since been discontinued and Oracle Java 7 is end-of-life._
 
 #### Add the repository so that you have somewhere to pull JDK 7 from
 

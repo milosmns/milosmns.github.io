@@ -10,7 +10,7 @@ featured: false
 
 _Note: This was tested on 12.04, but should work for later versions as well._
 
-You can use your normal copy/paste shortcuts in Terminal by simply adding the Shift button to the combinations.
+You can use your normal copy and paste shortcuts in Ubuntu's Terminal by adding the Shift key to the combination.
 
 #### Normal
 
@@ -22,4 +22,4 @@ You can use your normal copy/paste shortcuts in Terminal by simply adding the Sh
 - Copy: **Ctrl + Shift + C**
 - Paste: **Ctrl + Shift + V**
 
-On a Mac use the Command button instead of Ctrl.
+On macOS, Terminal uses **Command + C** and **Command + V** directly (no Shift needed).

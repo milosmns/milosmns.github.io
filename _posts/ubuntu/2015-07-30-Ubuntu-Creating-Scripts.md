@@ -10,13 +10,13 @@ featured: false
 
 _Note: This was tested on 12.04, but should work for later versions as well._
 
-_Note: You'll see that I'm using [Sublime Text](http://www.sublimetext.com/) as my text editor on Ubuntu desktop. You may use [gedit](https://wiki.gnome.org/Apps/Gedit) or anything else really instead. For example, [nano](https://www.nano-editor.org/) is a simple alternative for the Terminal. If you want to install Sublime Text, you can do a quick search for it here._
+_Note: I'm using [Sublime Text](https://www.sublimetext.com/) as my text editor on Ubuntu desktop, but you can use [gedit](https://wiki.gnome.org/Apps/Gedit) or any other editor. For editing directly inside the Terminal, [nano](https://www.nano-editor.org/) is a simple alternative._
 
 ## What is a bash script?
 
-A **bash** script is, well... a series of Terminal commands typed together in a file, one below the other. The commands are always executed top to bottom, line by line. We often say "bash" and "shell" interchangeably, even though "bash" is a different variant of shell. For the purpose of this post, it's the same thing.
+A **bash** script is a plain text file containing a series of Terminal commands, executed top to bottom, line by line. People often use "bash" and "shell" interchangeably; technically Bash is one specific shell implementation, though for this guide the distinction doesn't matter.
 
-To create a new script, you need to start writing to a file. The easiest for beginners is to use a desktop editor, like Sublime Text.
+To create a new script, start by opening a new file. For beginners, a desktop editor like Sublime Text is usually the easiest option.
 
 In the Terminal, type:
 
@@ -26,13 +26,13 @@ sublime-text myscript.sh
 
 If you have a different version of Sublime Text, your command line tool might be called `subl` instead of `sublime-text`, so just replace it if needed.
 
-It’s common for these scripts to have names that end with `.sh`, but you can name it whatever you want. When you’ve opened the empty document, add this as the first line (it basically tells the system which shell to run):
+It's common for shell scripts to end with `.sh`, though you can name the file whatever you want. Once the empty file is open, add this as the first line (the "shebang" that tells the system which shell should run the script):
 
 ```bash
 #!/bin/bash
 ```
 
-This line tells the location of your Shell executable. It will most likely be in the default location (`/bin/bash`), but you can double-check by typing:
+This line specifies the path to your Bash executable. It's almost always at `/bin/bash`, and you can verify it with:
 
 ```bash
 which bash
@@ -40,24 +40,24 @@ which bash
 
 ## Adding commands
 
-Ok, your file now has the executable which to use for running. Below that first line, you can add any command you want (just remember to put them each on a new line). Let’s say we want to write “Hello World” on the screen. The complete file would look like this:
+Now that the first line declares the interpreter, you can add any commands below it, one per line. For example, to print "Hello World" to the screen:
 
 ```bash
 #!/bin/bash 
 echo Hello\ World
 ```
 
-You can see that the space in "Hello World" is preceded with a `\` character, which allows spaces to be used (note that it doesn’t work for all commands). Another way to print spaces is to put the whole output under double quotes (`"`).
+Notice the `\` before the space in `Hello\ World`: escaping a space tells the shell to treat it as part of the same argument. A cleaner alternative for text with spaces is wrapping the whole string in double quotes (`"Hello World"`).
 
-Ok, back to the main thing. Now save that file and (optionally) exit the editor. When you have done that, you have a script file waiting for you to execute it. But the script is not executable yet. The system doesn’t know that this file contains runnable commands by default.
+Save the file and close the editor if you'd like. Before you can run the script directly, you need to mark it as executable, since Ubuntu doesn't allow newly created files to run by default.
 
-You can enable execution for this file by right-clicking on it from the file browser, then going to Properties, and then modifying the ownership information. Set `allow execution` to **enabled**. Another (faster) way to do it is from the Terminal, like so:
+In the file manager, you can right-click the file, open **Properties** → **Permissions**, and enable **Allow executing file as program**. A faster way is directly from the Terminal:
 
 ```bash
 chmod +x myscript.sh
 ```
 
-There we go, your script is executable now! You can run it by using the `sh` command, or just by using it’s fully qualified name from the current directory:
+Your script is now executable. You can run it with the `sh` command, or directly via its relative path from the current directory:
 
 ```bash
 ./myscript.sh

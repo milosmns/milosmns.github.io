@@ -8,16 +8,16 @@ tags: [linux, ubuntu, terminal, how-to]
 featured: false
 ---
 
-_Note: This was tested on 12.04, but should work for later versions as well._
+_Note: Written for Ubuntu 12.04 (Unity). The `nautilus-open-terminal` package has since been retired because modern Ubuntu includes "Open in Terminal" built into the file manager by default._
 
-The easiest way to open a Terminal in the current window path is to install a special Nautilus (default file manager) plugin. To do this, go to **Ubuntu Software Center** from the Lens menu, find the search field in the upper right corner of that window. Type:
+On Ubuntu 12.04, the easiest way to open a Terminal in the current folder path is to install a plugin for Nautilus (the default file manager). Open **Ubuntu Software Center** from the Dash ("Lens") menu, click the search field in the upper-right corner, and type:
 
 ```
 nautilus-open-terminal
 ```
 
-Install the plugin from the results. After installation, you may need to restart your machine or log in again... or just restart `nautilus` from the Terminal (advanced).
+Install the plugin from the search results. Afterward, log out and back in (or restart `nautilus` from the Terminal) so the extension loads.
 
-When the plugin is installed, go to any directory and right click on the empty space in its window -- so, not on a folder icon, not on any of the other icons or text. 
+Once installed, open any directory and right-click on an empty area inside the window (not on a folder icon, file icon, or label).
 
 You should have an additional option now: `Open Terminal here`.
