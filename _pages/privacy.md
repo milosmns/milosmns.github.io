@@ -1,13 +1,11 @@
 ---
 layout: page
 title: Privacy
-description: Read the privacy information for the blog and learn more.
+description: Privacy policy for the blog by Milos Marinkovic, covering data handling, cookies, analytics, and affiliated Appify Hub services.
 permalink: /privacy/
 image: '/images/pages/privacy.jpg'
 ---
 
-## PRIVACY POLICY …
+## Privacy Policy
 
-##### … has been moved!
-
-The policy has moved to a new origin: [Appify Hub's policy](https://www.appifyhub.com/privacy.html).
+This blog's privacy policy is maintained centrally as part of [AppifyHub's Privacy Policy](https://www.appifyhub.com/privacy.html), which covers data handling, cookies, and analytics across this site and affiliated projects.
