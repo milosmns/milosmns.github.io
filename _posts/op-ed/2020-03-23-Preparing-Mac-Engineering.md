@@ -89,7 +89,7 @@ If it's not available immediately, it's probably stuck in your Homebrew Cellar. 
 
 ```console
 $ # This might not be 5.8 for you
-$ chsh -s /usr/local/Cellar/zsh/5.8/bin/zsh 
+$ chsh -s /usr/local/Cellar/zsh/5.8/bin/zsh
 ```
 
 Restart your Terminal to see the changes.
@@ -245,85 +245,82 @@ Do you interact with Kubernetes clusters? Kubernetes interaction using `kubectl`
 *The **k9s** dashboard*
 {: refdef}
 
+**7. [jq](https://jqlang.org) & [yq](https://github.com/mikefarah/yq)**
+
+For slicing, filtering, and transforming JSON (`jq`) and YAML (`yq`) directly in the terminal, especially for API control.
+
+**8. [GitHub CLI (gh)](https://cli.github.com)**
+
+Brings pull requests, issues, releases, and GitHub Actions straight into your terminal without having to context-switch to the browser.
+
+**9. [Tokei](https://github.com/XAMPPRocky/tokei)**
+
+A blazingly fast code statistics tool that counts lines of code, comments, and blanks across languages in a repository.
+
+**10. [Glow](https://github.com/charmbracelet/glow)**
+
+Renders Markdown files directly in the terminal with clean formatting and syntax highlighting.
+
+**11. [Colima](https://github.com/abiosoft/colima)**
+
+Lightweight, open-source container runtime for macOS, alternative to Docker Desktop that still works with the standard `docker` command.
+
+**12. [Terraform](https://www.terraform.io) & [Helm](https://helm.sh)**
+
+For managing infrastructure-as-code or Kubernetes deployments
+
 ## The Terminal
 
-Terminal is the main dish of this guide! It's about [iTerm](https://iterm2.com), the 'Terminal on steroids' that does everything that your standard Terminal does, plus a [bunch of other useful things](https://iterm2.com/features.html) you never knew you needed. It won't make you a 10x developer, but will surely make you feel like one.
+Terminal is the main dish of this guide! I used to recommend iTerm2, but I've since moved on to faster, more modern options.
 
-It's super easy to install using Homebrew:
-
-```console
-$ brew install --cask iterm2
-```
-
-Once installed, you should immediately open iTerm's settings and reconfigure the defaults. For example, the best theme is not selected by default, and it's called `Minimal`.
-
-{:refdef: style="text-align: center;"}
-![iTerm Theme](/images/posts/mac-setup-iterm.png)
-*iTerm's theme settings*
-{: refdef}
-
-You can also specify a directory where to keep your iTerm settings, in case you need to migrate everything to a new machine later.
-
-If you want a fancy color scheme (yes – you do), check out [this page](https://iterm2colorschemes.com). It has a lot of different configuration and schemes that you can directly import.
-
-## Z-Shell plugins
-
-#### Oh My ZSH
-
-This is, arguably, the most interesting part of the setup. Even though it's only a cosmetic change, [OhMyZsh](https://github.com/ohmyzsh/ohmyzsh) makes things so much cleaner and better-looking. Now it's all about picking the right `zsh` theme with a few great plugins. My favorite Z-Shell framework is `OhMyZsh`, but there are other options like `Prezto`, or others.
-
-[OhMyZsh](https://github.com/ohmyzsh/ohmyzsh#basic-installation) is a `zsh` framework that makes you feel like your doing something important. No joke. It also supports a bunch of plugins that help your productivity (or at least help with readability), as well as lots of great themes.
-
-To install `oh-my-zsh`, follow the installation instructions from their landing page. I ran this:
+In the age of AI agents, [Rex](https://superlogical.com/rex) (and **Rex Server**) has become a **must-have** for me. Built around `libghostty` with a built-in multiplexer, Rex keeps your terminal sessions, tabs, and panes alive across app restarts, disconnects, and reboots. When you're running multiple coding agents across local and remote machines, being able to detach, switch devices (Mac, Windows, iPhone/iPad, or other Linux servers), and pick up right where every agent left off is a game-changer:
 
 ```console
-$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+$ brew install --cask rex-app
 ```
 
-You might need to restart your Terminal for the changes to take effect.
-
-#### PowerLevel 10k
-
-I like the [powerlevel10k](https://github.com/romkatv/powerlevel10k#oh-my-zsh) theme on top of OhMyZsh, as it's nicely configurable and has support for a bunch of dev tools. Their `git` support is awesome, for example.
-
-To install `powerlevel10k` on top of OhMyZsh, I ran this:
+If you just want a fast, native, GPU-accelerated standalone terminal emulator, [Ghostty](https://ghostty.org) is a great choice:
 
 ```console
-$ git clone --depth=1 https://github.com/romkatv/powerlevel10k $ZSH_CUSTOM/themes/powerlevel10k
+$ brew install --cask ghostty
 ```
 
-This command pulls the theme, but you still need to specify that you want to use it. You need to **change** the `ZSH_THEME` variable value to `"powerlevel10k/powerlevel10k"` inside of your home directory's `.zshrc` or `.zprofile`.
+## Z-Shell framework & prompt
+
+#### Prezto
+
+I used to recommend Oh My Zsh with Powerlevel10k, but **I no longer recommend Oh My Zsh for performance reasons** – as you add plugins, shell startup time degrades noticeably.
+
+Instead, I now use [Prezto](https://github.com/sorin-ionescu/prezto), a lightweight and much faster configuration framework for Zsh, paired with the built-in `paradox` prompt theme.
+
+To install Prezto, clone the repository into `~/.zprezto`:
 
 ```console
-$ # Edit your shell configuration
-$ subl ~/.zshrc
+$ git clone --recursive https://github.com/sorin-ionescu/prezto.git "${ZDOTDIR:-$HOME}/.zprezto"
 ```
 
-Restart your Terminal after this change. Follow the on-screen instructions once you open it again to set up your new theme.
-
-#### Additional plugins
-
-You can see a bunch of other plugins for OhMyZsh [here](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins). I set my favorites in the same `~/.zshrc` file, just find the `plugins` line:
+Then configure your modules and prompt theme in `~/.zshrc` (before sourcing `init.zsh`):
 
 ```bash
-plugins=(git colored-man-pages colorize pip python macos docker kubectl)
+# Load Prezto
+zstyle ':prezto:load' pmodule \
+  'environment' 'terminal' 'completion' 'autosuggestions' 'history' \
+  'prompt' 'git' 'docker' 'utility' 'directory' \
+  'syntax-highlighting' 'history-substring-search'
+zstyle ':prezto:module:prompt' theme 'paradox'
+source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 ```
 
-## Java Virtual Machines
+Restart your Terminal after this change. You get autosuggestions, syntax highlighting, history substring search, and Git/Docker helpers with snappy startup times.
 
-I usually need a JVM environment to run apps and services.
+## Language Version Managers
 
-~~You may be aware of the Java licensing change… basically, Oracle [changed their Java license](https://medium.com/@javachampions/java-is-still-free-2-0-0-6b9aa8d6d244), so their JDK and JRE are not commercially usable anymore. Not for free, anyway…~~
+Rather than installing a single global runtime and fighting version mismatches across projects, I use version managers for each ecosystem:
 
-**Update**: It seems like they changed back to a free license after a while!
-
-Regardless of the license issues, the "open" version of Java is still free for any type of use and can be installed through Homebrew as [Eclipse Temurin](https://formulae.brew.sh/cask/temurin), for example.
-
-To get it, I ran this:
-
-```console
-$ brew install --cask temurin
-```
+- **Java – [Jabba](https://github.com/shyiko/jabba):** Lets you list available JDK distributions (`jabba ls-remote`), install whichever one you prefer, and switch between them effortlessly.
+- **Node.js – [fnm](https://github.com/Schniz/fnm):** Fast Node Manager written in Rust; automatically switches Node versions when you `cd` into a project (`eval "$(fnm env --use-on-cd)"`).
+- **Python – [pipenv](https://pipenv.pypa.io) & [pyenv](https://github.com/pyenv/pyenv):** `pyenv` handles installing and switching Python versions, while `pipenv` manages per-project virtual environments and dependencies.
+- **Ruby – [chruby](https://github.com/postmodern/chruby):** Simple, minimal Ruby version switcher.
 
 ## Environment Variables
 
@@ -351,9 +348,13 @@ Oh, `GRADLE_HOME`? Did I mention that you can also install a local distribution 
 
 ## Code Editors
 
-To manage my main IDEs, I use the [JetBrains Toolbox](https://www.jetbrains.com/toolbox-app/) with [sync settings to remote repo](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html#IDE_settings_sync) feature turned on. You can store your settings in a private GitHub repository, for example.
+- **JetBrains IDEs:** I use [JetBrains Toolbox](https://www.jetbrains.com/toolbox-app/) with [settings sync](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html#IDE_settings_sync) turned on to manage IDE versions and keep configurations consistent across machines.
+- **VS Code:** [Visual Studio Code](https://code.visualstudio.com) (`brew install --cask visual-studio-code`) for general-purpose editing and agentic projects.
+- **Sublime Text:** Still my go-to for instant, zero-friction text editing (`subl`).
 
-My other tools and code editors are automatically updated and synchronized, so no need to worry about them.
+## AI Coding Assistant
+
+My main go-to AI tool for engineering work is [Oh My Pi (`omp.sh`)](https://omp.sh). It's a fast, terminal-native AI coding harness that integrates directly into my shell workflow, handles multi-step codebase tasks, and works across models and tools without locking me into a single AI provider. It also plays great with modern terminals.
 
 ### Other tips
 

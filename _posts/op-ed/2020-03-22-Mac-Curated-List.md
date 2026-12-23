@@ -10,23 +10,22 @@ featured: true
 
 ## What is this?
 
-To start with… I'm **not** a productivity freak (said every productivity freak ever). However, I do have a set of tools that I've grown accustomed to and really rely on. Without these tools, I *feel* significantly less productive – whether that's real or just a perception.
+In short, I have a set of tools that I've grown accustomed to and really rely on. Without these tools, I *feel* significantly less productive – whether that's real or just a perception.
 
-This post is more of a guide for myself. It will be subjective, potentially outdated, or not as useful to you as it is to me. It's curated list of all the Mac tools I use, with some additional good new discoveries worth trying out.
+This post is more of a reminder-guide for myself. It will be subjective, potentially outdated, or not as useful to you as it is to me. It's curated list of all the Mac tools I use, with some additional good new discoveries worth trying out.
 
 -----
 
 ### 🏃 &nbsp; Productivity tools
 
   - Better Spotlight? This one is a **must-have**, get [Raycast](https://www.raycast.com)!
-  - A good Calendar app? [Fantastical 2](https://flexibits.com/fantastical)
-  - A good Email client, finally? [Spark](https://sparkmailapp.com), [MimeStream](https://mimestream.com) or [Air Mail](https://airmailapp.com)
-  - An open-source, cross-platform password manager? [BitWarden](https://bitwarden.com) or [NordPass](https://nordpass.com)
-  - Your MenuBar is too busy? You have a screen notch? Hide the clutter with [Hidden Bar](https://github.com/dwarvesf/hidden) (free) or [Bartender](https://www.macbartender.com) (better, paid)
-  - An all-in-one social messenger? [Franz](https://meetfranz.com) or [Rambox](https://rambox.app) (better)
+  - A good Email client, finally? [Spark](https://sparkmailapp.com)
+  - An open-source, cross-platform password manager? [Bitwarden](https://bitwarden.com)
+  - A fantastic, commercial password manager? See [NordPass](https://nordpass.com)
+  - Your MenuBar is too busy? You have a screen notch? Hide the clutter with [Bartender](https://www.macbartender.com)
+  - An all-in-one messenger for social networks and work? [Rambox](https://rambox.app)
   - You miss your split-window feature from Windows and Linux? No problem, [Magnet](https://apps.apple.com/de/app/magnet/id441258766?l=en&mt=12)'s got you covered
-  - An advanced app switcher? [Command-Tab Plus](https://noteifyapp.com/command-tab-plus/) (paid) or [Alt-Tab](https://alt-tab.app/) (better, free)
-  - Wondering what's next in your day? [Next Meeting](https://apps.apple.com/us/app/next-meeting/id1017470484?mt=12) will let you know
+  - An advanced app switcher? [AltTab](https://alt-tab-macos.netlify.app/)
   - Interested in using multiple AI tools at the same time? [AnythingLLM](https://anythingllm.com) is great at that!
   - ~~Clipboard manager? [Copy Clip](https://fiplab.com/apps/copyclip-for-mac)~~ &nbsp; Raycast has it built-in!
   - ~~Tracking your project time? **Clockify**~~ &nbsp;
@@ -40,11 +39,12 @@ This post is more of a guide for myself. It will be subjective, potentially outd
 
 ### 🎨 &nbsp; Graphics tools
 
-  - A great screenshot tool? [Lightshot](https://app.prntscr.com/en/index.html) or [Shottr](https://shottr.cc) (better)
-  - Vector graphics editor? [Inkscape](https://inkscape.org) (free), [BoxySVG](https://boxy-svg.com) (better, paid), [Affinity Designer](https://affinity.serif.com/en-us/designer) (best, paid)
-  - Raster graphics editor? [GIMP](https://www.gimp.org) (free), [Seashore](https://apps.apple.com/de/app/seashore/id1448648921?l=en&mt=12) (better, free), [Affinity Photo](https://affinity.serif.com/en-us/photo) (best, paid)
-  - Desktop publishing software? [Affinity Publisher](https://affinity.serif.com/en-us/publisher) (paid)
-  - A professional PDF viewer & editor? [PDF Expert](https://pdfexpert.com)
+  - A great screenshot tool? [Shottr](https://shottr.cc)
+  - Vector graphics editor? [Affinity Designer 2](https://affinity.serif.com/en-us/designer)
+  - Raster graphics editor? [Affinity Photo 2](https://affinity.serif.com/en-us/photo)
+  - Desktop publishing software? [Affinity Publisher 2](https://affinity.serif.com/en-us/publisher)
+  - Brainstorming on a multi-player, virtual, interactive board? Use [Miro](https://miro.com)
+  - A feature-rich PDF viewer & editor? [PDF Expert](https://pdfexpert.com)
 
 {:refdef: style="text-align: center;"}
 ![Graphics](/images/posts/curated-mac-graphics.png)
@@ -55,7 +55,9 @@ This post is more of a guide for myself. It will be subjective, potentially outd
 ### 👨🏼‍💻 &nbsp; Development tools
 
   - [Screen Mirroring (scrcpy)](https://github.com/Genymobile/scrcpy#macos) will mirror your Android devices on the desktop
-  - [Android Tool for Mac](https://github.com/mortenjust/androidtool-mac#download) allows you to save your Android screenshots _(and screen recordings, and GIFs)_
+  - A fast, simple, local, native terminal emulator? [Ghostty](https://ghostty.org)
+  - Managing persistent terminal sessions or agents across multiple machines? [Rex](https://superlogical.com/rex)
+  - A feature-complete AI coding harness? [Oh My Pi (omp.sh)](https://omp.sh)
   - A professional, advanced IDE for iOS and macOS development? &nbsp; **Sorry, you're stuck with XCode** 😬
   - Using JetBrains code editors? [Toolbox](https://www.jetbrains.com/toolbox-app/) is great for configuring IDE versions, syncing user settings, and managing command line tools
 
@@ -69,10 +71,12 @@ This post is more of a guide for myself. It will be subjective, potentially outd
 
   - Control the monitor using the keyboard? [MonitorControl](https://monitorcontrol.app) works great (even with LG)
   - Saving your audio books for later? [Open Audible](https://openaudible.org)
-  - Monitoring your Mac's hardware? [iStatMenus](https://bjango.com/mac/istatmenus/) integrates pretty well
-  - [Service Station](https://servicestation.menu) allows you to extend Finder's capabilities _(Open with, custom scripts, etc.)_
-  - [New File Menu](https://apps.apple.com/de/app/new-file-menu/id1064959555?mt=12), if you're missing your Windows' "new file" menu
-  - Your company policy puts your Mac to sleep after 2 minutes? Use [Caffeine](https://github.com/IntelliScape/caffeine) to keep it awake
+  - You run agents? Your company puts your Mac to sleep after 2 minutes? Use [Amphetamine](https://apps.apple.com/us/app/amphetamine/id937984704)
+  - Private mesh VPN across your devices without the hassle? [Tailscale](https://tailscale.com)
+  - You want natural scrolling on the trackpad and standard scrolling on a mouse? [Scroll Reverser](https://pilotmoon.com/scrollreverser/)
+  - Forcefully drain or limit battery usage when plugged in all day? [Battery](https://github.com/actuallymentor/battery)
+  - Picture-in-Picture for any HTML5 video in Safari? [PiPifier](https://github.com/arnoappenzeller/PiPifier)
+  - Access your Mac on your Apple devices with native touch and audio? [Yosei](https://yosei.app) is a fantastic tool for that
 
 {:refdef: style="text-align: center;"}
 ![Utilities](/images/posts/curated-mac-utilities.png)
@@ -80,13 +84,29 @@ This post is more of a guide for myself. It will be subjective, potentially outd
 
 -----
 
-### 🔒 &nbsp; Privacy tools
+### 📱 &nbsp; iOS Companions
 
-  - A fast, reliable, privacy-oriented VPN? [Nord VPN](https://nordvpn.com) works well, and [Private Internet Access](https://www.privateinternetaccess.com/pages/buy-a-vpn/1218buyavpn?invite=U2FsdGVkX1-1dNyMhD5StbU28UsoejG43mA5pxTxHAo%2COdC6a6WceTkRre5aXQm9sSh2cRk) is my choice nowadays
-  - Monitoring your camera and microphone? [Micro Snitch](https://www.obdev.at/products/microsnitch/index.html). They have amazing support!
+Many of the tools above also have great iOS companion apps that keep my workflow seamless across Mac, iPhone, and iPad:
+
+  - [Rex](https://superlogical.com/rex) – pick up your persistent terminal and agent sessions right from your phone
+  - [Yosei](https://yosei.app) – full Mac desktop on your iPhone or iPad with native touch and audio
+  - [Tailscale](https://tailscale.com) – seamless access to your private mesh network on the go
+  - [PiPifier](https://github.com/arnoappenzeller/PiPifier) – Picture-in-Picture for Safari videos on iOS too
+  - [Bitwarden](https://bitwarden.com) & [NordPass](https://nordpass.com) – synced passwords and passkeys everywhere
+  - [NordVPN](https://nordvpn.com) – fast, reliable VPN on mobile
+  - [Miro](https://miro.com) – quick access to boards and diagrams
+
+#### Other favorites that complete the set on iOS
+
+  - [Audible](https://www.audible.com) – audiobooks on the go
+  - [Yubico](https://www.yubico.com/products/yubico-authenticator/) – hardware-backed 2FA codes
+  - [GitHub](https://github.com/mobile) – review PRs, triage issues, and check notifications
+  - [Termius](https://termius.com) – solid Terminal client when you need direct server access
+  - [Octal](https://octal.news) – clean, native Hacker News client
+  - [Halide](https://halide.cam) – pro-grade manual camera app
 
 {:refdef: style="text-align: center;"}
-![Privacy](/images/posts/curated-mac-privacy.png)
+![iOS Companions](/images/posts/curated-mac-ios.png)
 {: refdef}
 
 -----
