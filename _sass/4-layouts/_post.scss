@@ -168,6 +168,15 @@
   p {
     text-align: justify;
   }
+  li {
+    &:not(:last-child) {
+      margin-bottom: 8px;
+    }
+    > ul,
+    > ol {
+      margin-top: 8px;
+    }
+  }
   blockquote {
     p {
       text-align: left;

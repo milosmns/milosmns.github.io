@@ -1,7 +1,7 @@
 ---
 layout: post
 title: The Art of Readable Code
-description: A not so deep dive into the nuances of code readability and maintainability, examining the subjective nature of what makes code readable, weird programming languages and personal preferences
+description: A not-so-deep dive into the nuances of code readability and maintainability, examining the subjective nature of what makes code readable, weird programming languages and personal preferences
 
 date: 2024-01-20 15:00:00 +0100
 image: '/images/posts/coded-maze.png'
@@ -14,7 +14,7 @@ featured: false
 {: refdef}
 
 {:refdef: style="text-align: center;"}
-The opinions expressed here are my own, do not reflect the views of my organization, and should not be be attributed to or associated with my organization in any manner.
+The opinions expressed here are my own, do not reflect the views of my organization, and should not be attributed to or associated with my organization in any manner.
 {: refdef}
 
 {:refdef: style="text-align: center;"}
@@ -35,7 +35,7 @@ While most projects are made up of fully functional code that effectively fulfil
 
 This can also be interpreted as _"meeting the minimum requirements"_. Experience shows us that even fully functional code can negatively impact an organization if it's poorly written. Making a project maintainable involves the proper application of established coding principles (such as [SOLID](https://en.wikipedia.org/wiki/SOLID), [DRY](https://en.wikipedia.org/wiki/Don't_repeat_yourself), [KISS](https://en.wikipedia.org/wiki/KISS_principle), [YAGNI](https://martinfowler.com/bliki/Yagni.html)), the skill to identify and improve poorly written code, and deeply focusing on aspects such as code readability, error handling, effective tooling, and (in some cases) embracing a test-driven development methodology.
 
-Documentation helps, but often doesn't cover the complexity of maintaining large codebases. Improving a codebase through various quality metrics is key to having a maintainable project – not because these arbitrary metrics universally lead to great codebases, but because valuing codebase quality creates an engineering culture where everyone produces easily maintainable artifacts. In large codebases, engineers usually agree on whether the project is easily maintainable or not. Having a consensus makes the answer to the question posed above **more objective**. Not only that, but we know that a module/project is not in a good shape when we delay diving into issues for too long (without a real reason). 🙃
+Documentation helps, but often doesn't cover the complexity of maintaining large codebases. Improving a codebase through quality checks and automated guardrails is key to having a maintainable project – not because arbitrary metrics universally produce great code, but because strong invariants, tests, and safety checks keep changes predictable (especially now that AI tools write and touch a growing share of our code). In large codebases, engineers usually agree on whether the project is easily maintainable or not. Having a consensus makes the answer to the question posed above **more objective**. Not only that, we know a module or project is not in good shape when we keep putting off diving into its issues without a real reason.
 
 Thus, I am proposing that **maintainability** is a broader, more objective concept than **readability** – the two should not be confused.
 
@@ -119,7 +119,7 @@ Now, view the same data in [YAML](https://yaml.org):
 # And the same for Bob (trying to keep it vertically short)
 ```
 
-The choice of format for your program or parsing library is yours. However, when it comes to **human** readability, it's clear that this significantly depends on our ability to read and visualize structured data.
+The choice of format for your program or parsing library is yours – a parser or an AI model will chew through dense CSV and clean YAML with equal ease. When it comes to **human** readability, though, it clearly depends on our own cognitive limits when scanning structured data.
 
 #### **<font color="#F88">{ }</font>** &nbsp; Does readability depend on indentation, variable naming, or code structure?
 
@@ -155,7 +155,7 @@ Numerous factors contribute to readability, and I've provided examples for some 
 
 Unlike maintainability, readability feels much more **<font color="#F88">subjective</font>**. It falls on the engineer's shoulders to _(attempt to)_ produce readable code, influenced by their experiences and personal coding style. It's a common experience to struggle with reading your own code after a few months… or to find difficulty in understanding a new code block, especially if it's in an unfamiliar language or formatted differently than what you're used to.
 
-Thus, I am proposing that readability is largely **contingent upon the reader** – it is **not** an inherent, objective property of the code.
+Thus, I am proposing that readability is largely **contingent upon the reader** – it is **not** an inherent, objective property of the code. Change who (or what) is doing the reading, and the bar shifts with it.
 
 {:refdef: style="text-align: center;"}
 ![Sore Eye](/images/posts/sore-eye.png)
@@ -171,11 +171,11 @@ With this in mind, I currently view maintainability as a **<font color="#F88">re
 
 #### 🧐 &nbsp; Reality check
 
-The subjective nature of readability makes discussions about it uncomfortable within teams, as it feels more personal. Often, if your code is seen as unreadable by your peers, it might signal a need for personal growth and skill enhancement in programming. On the other hand, if your code is consistently praised for its clarity and readability, there's a risk of over-emphasizing formatting and linting rules to the point where they hinder creativity and free thinking in the team. This isn't just limited to code; it can apply to team processes as well. We should try to **<font color="#F88">find a balance</font>**.
+The subjective nature of readability makes discussions about it uncomfortable within teams, because feedback can easily feel personal. If peers consistently struggle to read your code, it's usually an opportunity to sharpen how you communicate intent in code. On the other hand, if your code is consistently praised for clarity, it's easy to over-index on formatting and linting rules until they stifle pragmatic thinking. The same tension shows up in team processes as well – we need to **<font color="#F88">find a balance</font>**.
 
 Here's one interesting observation from my experience. In the past I worked on a really large project that was mostly **readable** and also **maintainable**, yet incredibly difficult to fully comprehend. Understanding each function and class, reading the code, and building new features were easily manageable tasks – but the cognitive load was constantly intense. Trying to work around established maintenance frameworks often led to confusion, primarily due to the system's complexity.
 
-Was this an enjoyable experience? Certainly not, but it was a worthwhile one. Food for thought. 🍎
+Was this an enjoyable experience? Certainly not, but it was a worthwhile one. And looking ahead, I suspect human-oriented readability will matter noticeably less in the age of AI anyway. As agents take over more of the day-to-day reading and writing of source files, stylistic debates lose much of their weight – leaving **correctness** and **safety** as the properties that truly matter. Food for thought.
 
 Recommended resources:
 

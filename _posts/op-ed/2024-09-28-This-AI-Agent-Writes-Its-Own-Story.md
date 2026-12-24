@@ -1,7 +1,7 @@
 ---
 layout: post
 title: This AI Agent Writes Its Own Story
-description: A software development experience building an autonomous AI agent using AI coding and brainstorming assistants - the benefits, challenges, and insights gained
+description: A software development experience building an autonomous AI agent Abot, using AI coding and brainstorming assistants - the benefits, challenges, and insights gained
 
 date: 2024-09-28 15:00:00 +0100
 image: '/images/posts/robot-mirror.jpg'
@@ -11,34 +11,34 @@ featured: true
 
 ## The Spark
 
-It's the dawn of a new era, the age of Artificial Intelligence… or is it a new hype cycle, powered by the recent AI advancements? We're deep into 2024, and I'm using a dozen AI tools, each with its own quirky API or user interface. I'm constantly logging in and out, testing alternatives, and switching between apps on my phone and laptop… sounds familiar?
+Whether 2024 turns out to be a genuine platform shift or just another hype cycle, the daily friction is real. I've been juggling a dozen AI tools, each with its own quirky API or interface – logging in and out, testing alternatives, and bouncing between apps on my phone and laptop.
 
-The mission was clear: wire up as many external and internal tools as possible into a single, language-powered user interface. But what exactly does "language-powered" mean, you wonder? I think Large Language Models (LLMs) work well here, as they are the AI era's Swiss Army knife answer to all linguistic problems. These new computational models are trained on oceans of text, learning to understand and generate human-like language with uncanny precision. ChatGPT is currently the most famous one, and it's one of several models I use too.
+The goal was straightforward: wire external and internal tools into a single, language-driven interface. Large Language Models (LLMs) fit naturally here because they can interpret messy human intent and translate it into structured tool calls. ChatGPT is the most recognizable name in the space, and it's one of several models I use alongside others.
 
 To learn more about the internals of LLMs, check out these resources:
 
   - 📜 [Attention Is All You Need](https://arxiv.org/pdf/1706.03762) from Google Research
   - 📜 [Improvements from Generative Pre-Training](https://www.cs.ubc.ca/~amuham01/LING530/papers/radford2018improving.pdf) from OpenAI Research
 
-That's what ignited a spark and brought **<font color="#FAA">The Agent</font>** to life – my autonomous, humanoid chat control center. Now I have a singular AI assistant that can do it all, right from the comfort of my favorite chat apps. No more app-hopping, no more password juggling – just one smart bot to rule them all.
+That friction is what led me to build **<font color="#FAA">Abot</font>** – a unified chat control center wired directly into the messaging apps I already live in. No more app-hopping, no more account juggling: one interface routing to whichever tools and models fit the job.
 
-_Disclaimer: Today it only supports Telegram and the feature set is still not where I'd like it to be, but more support is coming soon™._
+_Note: At the time of writing, it only supports Telegram and WhatsApp, and the feature set is still early – with more integrations planned._
 
-As I dove into development, I found myself brainstorming with the very AI I was wiring up, discussing its future updates and new features that users might love. It's like having a tireless, imaginative coworker who never sleeps (or asks for equity).
+Once I got into development, I started brainstorming with the very assistant I was building – kicking around roadmap ideas and features users might actually want. It felt like pairing with a tireless coworker who never sleeps (or asks for equity).
 
-Every piece of software has a story, and <font color="#FAA">The Agent's</font> story is one of constant metamorphosis. The Agent's co-authors ([Gemini](https://gemini.google.com), [ChatGPT](https://chatgpt.com), [GitHub Copilot](https://github.com/features/copilot), and [Claude](https://claude.ai)) and I have done a lot to evolve it as soon as it was needed. The assistant's codebase has adapted to the ever-shifting landscape of tech stacks, popular libraries, and best practices: from a closed-source dummy in Firebase Functions with TypeScript, through a dockerized NodeJS solution with JavaScript in a VPS, all the way to Flask with Python, and finally morphing into what it is today – an open-source FastAPI solution written completely in Python while allowing quick scaling through Kubernetes.
+**<font color="#FAA">Abot's</font>** codebase evolved quickly alongside its co-authors ([Gemini](https://gemini.google.com), [ChatGPT](https://chatgpt.com), [GitHub Copilot](https://github.com/features/copilot), and [Claude](https://claude.ai)). It started as a closed-source prototype in Firebase Functions with TypeScript, moved to a Dockerized Node.js service on a VPS, then to Flask in Python, and eventually settled into what it is as of this writing: an open-source FastAPI service written entirely in Python that scales cleanly on Kubernetes.
 
-Fast forward to today, and The Agent isn't just my personal assistant anymore. It has become a digital companion to **41** of our "friends and family" processing more than **450** requests per day. Not too shabby for a bot born out of boredom, eh?
+At this point, it's no longer just a personal utility. It serves **41** people (friends and family) and handles over **450** requests a day – not bad for a weekend scratch-your-own-itch project. I don't know if I will spend time to grow it further or not, but I do know that I have more itches to scratch.
 
 Curious to peek under the hood? Check it out:
 
-  - [The Agent's showcase page](https://agent.appifyhub.com)
-  - [The Agent's source code](https://github.com/appifyhub/agent-backend)
-  - [Meet Agent Abot](https://t.me/the_agent_abot) on Telegram (limited beta)
+  - [Abot's showcase page](https://abot.appifyhub.com)
+  - [Abot's source code](https://github.com/appifyhub/abot-backend)
+  - Meet Abot [on Telegram](https://t.me/the_agent_abot) or [on WhatsApp](https://wa.me/16185982158) (in limited beta)
 
-One early lesson: don't build a clever prison. The mobile era taught us how sticky defaults get – the same gravity is forming in AI. OpenAI, Anthropic, Google, xAI — great companies, great tools, but none deserves a monopoly over your workflow and daily life. From day one, <font color="#FAA">The Agent</font> was designed to keep the doors open: providers are swappable; prompts, history, and artifacts stay portable; and a self-hosted path is always in reach.
+One early lesson: don't build a clever prison. The mobile era taught us how sticky defaults get – the same gravity is forming in AI. OpenAI, Anthropic, Google, xAI: great companies, great tools, but none deserves a monopoly over your workflow and daily life. From day one, <font color="#FAA">Abot</font> was designed to keep the doors open. Providers are swappable; prompts, history, and artifacts stay portable; and a self-hosted path is always in reach.
 
-I believe that our story is just beginning, so let's learn early! In the next sections, we'll dive into the twists, turns, and teachable moments of bringing this AI agent to life.
+Below are the architectural choices, prompting habits, and real-world friction points from building it.
 
 {:refdef: style="text-align: center;"}
 ![Engineering](/images/posts/ai-brain.png)
@@ -46,24 +46,24 @@ I believe that our story is just beginning, so let's learn early! In the next se
 
 ---
 
-## A Symphony of Silicon and Synapses
+## Building with LLMs
 
-I decided to use LLMs to help me write this assistant. I now have a tireless, infinitely patient coding buddy that's digested a significant portion – maybe most – of the code ever written. Call it auto-complete on steroids, sure, but it's also much more than that. Unlike a basic auto-complete plugin, LLMs offer multiple ways to assist in coding.
+I decided to use LLMs to help write this assistant. Having an infinitely patient coding partner that has seen a huge share of public code can change how quickly you move – especially once you stop treating it like smarter autocomplete and start using it across design, generation, and review.
 
-Similarly to any powerful tool, it's mostly about how you use it. Prompting an LLM feels like explaining a complex task to a brilliant but overly literal intern. In building The Agent, Claude became my go-to for file analysis and code generation, and in the later sections I'll show you how I used it.
+Like any powerful tool, the results depend heavily on how you direct it. Prompting an LLM now feels a lot like handing a complex spec to a fast, well-read, overly literal junior engineer. While building Abot, Claude became my go-to for file analysis and code generation.
 
 ### 🔗 &nbsp; Walled gardens in AI
 
-Let's start this with a basic premise: **single‑provider dependence is risky**.
+Let's start with a basic premise: **single-provider dependence is risky**.
 
-  1. Access to AI can vanish overnight – violate some opaque section of the Terms of Service or land on the wrong side of a shifting policy, and you're blocked. See: Instagram, Twitter, Reddit... numerous other examples over the years.
-  1. Prices can increase at will. Your data, history, and habits are sunk costs – will you really migrate when it jumps $1 this month… and $1 next month? You'll probably just stay and pay the price. You've been doing this for years with your mobile apps and devices, cloud storage, that favorite app you've been using for years... you know the drill by now.
-  1. None of the mainstream AI companies are profitable. When the bill comes due, the incentives tilt toward monetizing your attention and workflow – including pushing you to use one assistant for everything (which you obviously shouldn't), serving you ads, or reducing the quality of the service.
-  1. If your AI apps are closed and locked down and not open-source, breaking free is impractical – even when you want to. You're unable to export your data, your prompts, your settings, your artifacts, your history, your everything. You're stuck with the company's proprietary format and you're forced to use their services.
+  1. Access can vanish overnight – trip an opaque Terms of Service rule or land on the wrong side of a policy change, and you're locked out. We've seen this play out repeatedly with Instagram, Twitter, Reddit, and plenty of other platforms.
+  1. Prices can climb at will. Your data, history, and habits are sunk costs – will you really migrate when a subscription creeps up $1 this month and another $1 next month? Probably not. Most of us have lived through that exact pattern with mobile ecosystems and cloud storage.
+  1. As of 2024, none of the mainstream AI labs are profitable. I don't expect that to change any time soon. When the bill comes due, the incentives tilt toward monetizing your attention and workflow – nudging you into one walled-off assistant, inserting ads, or quietly degrading quality.
+  1. If your AI tools are closed and proprietary, leaving is impractical even when you want to. You can't cleanly export your prompts, settings, history, or artifacts, so you stay locked into whatever format the vendor controls... think about Android vs iOS.
 
-This is why AI needs portability and openness by default: open‑source, self‑hostable, and easy to swap parts of the system. Make everything exportable. Avoid hard‑wiring to a single SDK. Prefer adapter layers so models and providers are replaceable. And always keep a self‑hosted path warm – even if you mostly use a hosted one.
+This is why AI systems need portability and openness by default: ideally open-source, self-hostable, and modular. Make everything exportable. Avoid hard-wiring to a single SDK. Put adapter layers in front of models and providers so you can swap them out, and keep a self-hosted path working even if you rely on hosted APIs day to day.
 
-With these principles in mind, you can build a more resilient and future-proof AI system. So, let's dive into the details of how I used AI to help me build AI, while AI was reviewing and advising!
+With those guardrails in place, here is the four-step workflow I used to build this agent with LLM assistance.
 
 ### 👁️ &nbsp; Context
 
@@ -74,11 +74,11 @@ To save time, I usually try to have as little conversation with the model as pos
 *Context-setting for Claude*
 {: refdef}
 
-Setting context properly is a dance of words and intent, where precision is key. Sometimes, you can throw a curveball at your LLM with a [zero-shot prompt](https://www.youtube.com/watch?v=ZTaHqdkxUMs) and ask it to do a task it was never explicitly trained for. In most of my cases, the LLM was trained on coding examples, so I didn't face huge prompting issues.
+Setting context well comes down to precision: say what matters and leave out noise. Occasionally you can use a [zero-shot prompt](https://www.youtube.com/watch?v=ZTaHqdkxUMs) for a task the model hasn't explicitly seen before – though since LLMs have already seen plenty of coding tasks, standard engineering context was usually enough.
 
-### 🎯 &nbsp; Task
+### 🎯 &nbsp; Goal
 
-Next, I usually define the mission that the model can understand well, and I share the **task** with it – I explain what I expect the outcome to be. If your LLM is facing a complex task, you should include an additional [chain-of-thought prompt](https://www.promptingguide.ai/techniques/cot), or maybe a [directional stimulus prompt](https://www.promptingguide.ai/techniques/dsp) if working with large file inputs.
+Next, I usually define the mission that the model can understand well, and I share the **first tasks** with it – I explain what I expect the outcome to be. If your LLM is facing a complex task, you should include an additional [chain-of-thought prompt](https://www.promptingguide.ai/techniques/cot), or maybe a [directional stimulus prompt](https://www.promptingguide.ai/techniques/dsp) if working with large file inputs.
 
 {:refdef: style="text-align: center;"}
 ![Claude Task](/images/posts/claude-files-example.png)
@@ -89,7 +89,7 @@ While I can read and write code in many languages, including Python, writing `.p
 
 ##### Working with AI in my code editor
 
-For some code blocks, I felt like it is faster to do the coding myself (or with the help of an in-place coding assistant). I also see a lot of people praising [Cursor](https://cursor.com/) (the AI code editor) – I played with it for a short time but didn't like it. I don't mind using GitHub Copilot though, but I've also started developing a habit of waiting needlessly for it to complete my lines. My advice is to beware of this issue and ensure you're balancing your work with AI completion.
+For some code blocks, I felt like it is faster to do the coding myself (or with the help of an in-place coding assistant). I also see a lot of people praising [Cursor](https://cursor.com) (the AI code editor) – I played with it for a short time but didn't like it. I don't mind using GitHub Copilot though, but I've also started developing a habit of waiting needlessly for it to complete my lines. My advice is to beware of this issue and ensure you're balancing your work with AI completion.
 
 In-place coding assistance was most useful to me with clear instructions included, e.g. when there's a function name and a comment explaining what I plan to do:
 
@@ -117,7 +117,7 @@ Once the context is set and the task is clear, I provide any additional informat
 *Additional input for Claude*
 {: refdef}
 
-Claude has support for projects where you can upload lots of files to be used as a knowledge base. If you need a massive knowledge base and a huge context window, Gemini Pro is (for now) your only choice.
+Claude supports projects where you can upload a collection of files as a shared knowledge base. At the time of writing, if you need a genuinely massive context window, Gemini Pro is still the only practical option.
 
 ### 🔄 &nbsp; Iteration
 
@@ -130,9 +130,9 @@ For writing tests, I simply paste the test results to the LLM and it's able to f
 *Course-correction for Claude*
 {: refdef}
 
-Doing the main code first, along with effective manual quality assurance, allows me to have higher confidence in the LLM-generated test code. This 4-step process has yielded more than 80% of The Agent's code!
+Getting the production code right first, backed by manual verification, gives me much higher confidence in the LLM-generated tests that follow. This four-step loop produced more than 80% of Abot's codebase.
 
-It's not all golden though – let's dive deeper into what I struggled with.
+It wasn't smooth sailing, though. Here is where the models consistently tripped up.
 
 {:refdef: style="text-align: center;"}
 ![Iteration](/images/posts/robot-process.png)
@@ -142,11 +142,11 @@ It's not all golden though – let's dive deeper into what I struggled with.
 
 ## 2024 AI, Meet Reality
 
-You've probably tried AI assistants by now. Working with them isn't all rainbows and perfect code. As I mentioned before, it's more like having a brilliant but overly literal intern… who occasionally tries to microwave a fork.
+If you've built anything non-trivial with AI coding assistants, you know the output is rarely turnkey. Even when a model nails the happy path, it can make baffling mistakes the moment real-world constraints show up.
 
 ### 🐌 &nbsp; Functional vs. Non-Functional requirements
 
-The classic issue – our AI friends are quickly getting better at nailing the functional requirements. Need a function to calculate an MD5 hash? No problem! But expecting the AI to produce code that's efficient, scalable, maintainable… well… get ready for some heavy editing.
+LLMs are already solid at functional requirements. Need a function to compute an MD5 hash? Easy. Expecting efficient, scalable, maintainable code out of the box is a different story – plan on doing real editing.
 
 Here's an example where it over-complicates (although it's functionally correct).
 
@@ -171,13 +171,13 @@ file_path.split(".")[-1].lower() if "." in file_path else None
 
 There were many similar examples where it didn't have enough context, or simply overcomplicated the implementation. From what I understand of its behavior, it doesn't "think deeply" about the problem – which is not something I expect, but I do see it.
 
-Here, it doesn't realize that the extension (if any) is always the suffix to the full `filename`, thus making it break down the problem all the way from the top. This can be improved if you ask it to explain the problem first and **break it down**, give it the **full context**, and then also ask it to **optimize** algorithm steps to minimize work. However, you don't get this behavior out of the box with any LLM I've tried – and they will not stop to ask.
+Here, the model doesn't notice that the extension (if any) is simply the suffix of `file_path`, so it decomposes the entire URI from scratch. You can steer around this by asking it to **break down** the problem first, giving it **full context**, and then asking it to **simplify** the implementation. None of the LLMs I've tried do that on their own – and they rarely pause to ask clarifying questions.
 
 ### 🔒 &nbsp; Encapsulation issues
 
 Generally speaking, testing `_internal` or `__private` methods can violate encapsulation by exposing implementation details that should remain hidden. It can lead to fragile tests, where changes in the internal implementation cause frequent test failures, making maintenance difficult. This practice may also indicate that the class is not well-structured, suggesting a need for refactoring. Instead, testing only the public methods ensures that you validate the class's behavior rather than its implementation.
 
-Our AI assistants happily write tests that peek into private methods, unaware of object-oriented programming's cardinal rules. Let's look at an example.
+LLMs will happily write tests that reach straight into private methods, ignoring basic encapsulation boundaries. Here's an example:
 
 ```python
 # main: UserSupportManager
@@ -195,11 +195,11 @@ def test_validate_invoker_success(self):
   self.assertEqual(self.manager.invoker, self.user)
 ```
 
-But you know what? I left some of these in – mostly as an experiment to see how the codebase would evolve from there, and partly because those tests were actually pretty good at catching bugs! 😅 The truth is that non-Gemini LLMs couldn't keep up with the larger context required to test these methods without calling them directly, and Gemini was just bad.
+I actually left a few of these in – partly as an experiment to see how the test suite held up over time, and partly because they did catch real bugs. In practice, the non-Gemini models couldn't hold enough surrounding context to exercise these paths through the public interface alone, and Gemini's code generation quality wasn't usable for this codebase at the time.
 
 ### 🧱 &nbsp; Package locations
 
-Package navigation was another amusing challenge - wrong imports, incorrect mocks, non-existent test methods. Here's an example:
+Package navigation was another recurring headache – wrong imports, broken mock paths, and non-existent test methods. Here's an example:
 
 ```python
 
@@ -222,7 +222,7 @@ To be fair, Python doesn't declare package locations at the top like many other 
 
 ### 👻 &nbsp; Mocking issues
 
-Don't get me started on mocking… by default, everything gets mocked. Databases mocked? OK, fine. API calls mocked? Again, fine. Business layers? All mocked. Simple domain classes? Mocked again! Utility function calls? MOCKED! The very fabric of reality? You bet that got mocked too. Uh… it took me a while to figure out good prompts that allow it to create plain old objects instead of all mocks.
+By default, LLMs mock everything. Databases? Yes. External API calls? Also yes. Business layers, simple domain objects, pure utility functions? All mocked too. It took a fair amount of prompt tuning to get the model to instantiate plain domain objects instead of wrapping every single dependency in a mock.
 
 ```python
 # instead of...
@@ -240,11 +240,11 @@ def setUp(self):
   self.user = Mock()
 ```
 
-When I try to use that mocked `self.user` object anywhere, it explodes in my face: [Pydantic models](https://pydantic.dev/docs/validation/latest/concepts/models/) do validation internally, and that (of course) fails on dates, UUIDs, and other non-trivial class properties. When I give this feedback to the LLM, it tries to further mock the internal structures of such complex properties, rather than just creating a standard object instance. I believe this has to do with the lack of information about what the domain models are – but again, all current LLMs will simply push ahead and assume they can never get this information from you… instead of simply asking for it.
+Using a mocked `self.user` object immediately breaks downstream: [Pydantic models](https://pydantic.dev/docs/validation/latest/concepts/models/) validate field types internally, which fails on dates, UUIDs, and other structured properties. When you feed that error back to the LLM, its instinct is to mock deeper into the model's internals instead of creating a real instance. Usually this happens because it doesn't have the domain model definitions in context – yet instead of asking for them, the models I tested just plow ahead and guess.
 
 ### 🛜 &nbsp; Networking in tests
 
-Last but not least, there were some sneaky network calls. Sometimes, in its eagerness to create robust tests, the AI forgets to mock network components. Suddenly, your unit tests are pinging servers and APIs, turning a quick test run into an inadvertent DoS attack. Plus, if your API auth tokens are configured on the same system as your tests, those calls might succeed and cost you money – either in CI/CD server time or API usage.
+Finally, watch out for unmocked network calls. Every so often, the model forgets to patch an external client, and your unit tests start hitting live APIs. If your API keys are already configured in your local environment or CI runner, those calls succeed silently and rack up both latency and real API spend.
 
 ```python
 # forgotten: @patch("features.ai_web_search.Perplexity")
@@ -257,9 +257,7 @@ def test_execute_successful(self):
   self.assertEqual(result.content, "response")
 ```
 
-I noticed this because the tests were running suspiciously slowly. Normally, hundreds of tests finish in ~2 seconds, but with these added, they took 4-5 seconds. I noticed by accident. It's a tricky issue because you usually want networking and auth tokens on the same machine where you run your tests… so be careful.
-
-With these new learnings, it is time to do some reflection.
+I only caught this because the suite slowed down unexpectedly. Hundreds of tests normally finish in ~2 seconds, and suddenly they were taking 4–5 seconds. Since most developers keep working credentials on the same machine where they run tests, it's an easy bug to miss until your bill or test runtime gives it away.
 
 {:refdef: style="text-align: center;"}
 ![Mind Blown](/images/posts/mind-blown.png)
@@ -267,13 +265,13 @@ With these new learnings, it is time to do some reflection.
 
 ---
 
-## AI Reflection, Inception and Beyond
+## Closing thoughts
 
-I hope you see that building the first version of The Agent has been a fun ride, full of "aha!" moments, facepalms, and everything in between. As we move forward, remember: behind every line of code is a story of growth, adaptation, and the occasional "what was I thinking?" moment. But that's what makes software development an adventure, right? As I am putting the finishing touches on this blog post with the help of my new silicon friend, I can't help but think about the meta-narrative we've created – AI helping to write about an AI that writes its own code and proposes its own features.
+Building the first version of Abot had its share of breakthroughs and frustrating dead ends – the usual reality of shipping software, just moving much faster. Even finishing this post involved the same loop: using an LLM to help edit an article about an agent that helps write its own code and suggest its own features.
 
-Beyond the novelty, this experience has given me a front-row seat to the potential future of software development. It's a future where AI isn't just a dumb auto-completion tool, but an active collaborator. Will LLMs plateau after another generation or two of transformer technology? Maybe. But my point is that right now, today, we have access to tools that can fundamentally change how we approach problem-solving in software development.
+Past the novelty, the real takeaway for me is how much the workflow itself has shifted. AI coding tools have already moved well beyond line-by-line autocomplete into genuine engineering collaboration, provided you stay disciplined about architecture, review, and verification. Will LLMs plateau after another generation or two of transformers? Maybe. Even if they do, the tools we already have change how quickly a small team – or one person – can explore ideas and ship working systems.
 
-I would like to encourage everyone to dive into this brave new world – experiment with AI coding assistants, see how they can amplify your creativity, challenge your thinking, and yes, occasionally drive you up the wall. The Agent continues to evolve, to learn, to grow… and so do I, with every line of code we write together. Stay curious!
+If you haven't spent serious time building a real project with AI coding assistants yet, it's worth trying. Pay attention to where they speed you up, where they quietly introduce fragility, and how you keep ownership of your code and your tools.
 
 > This AI Agent Writes Its Own Story
 
