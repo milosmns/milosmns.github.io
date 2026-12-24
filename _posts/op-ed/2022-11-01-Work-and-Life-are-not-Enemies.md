@@ -17,7 +17,7 @@ This post is just one part of my [Time Management](/2022/11/01/Time-is-of-the-Es
 
 ## Perfectly balanced, as all things should be…
 
-I feel like I changed a lot of things in the last 5 years with regards to how I organize my life -- moving to another country, job roller coaster, marriage, baby, many side quests -- so I just had to gain control of my time. Maybe even enough to share some learnings? **At least** I think I can now recognize when I'm mismanaging my time.
+I changed a lot about how I organize my life over the past five years – moving to another country, navigating career shifts, getting married, becoming a parent, and juggling plenty of side projects – so I had to take <u>deliberate</u> control of my time. Enough, at least, to share a few lessons and recognize quickly when I'm mismanaging it.
 
 #### ⏳ &nbsp; What does it even mean to have "control" over your time?
 
@@ -27,12 +27,12 @@ It means that I don't miss things that I think are important, and certainly not 
 
 Being organized matters to me. In my opinion, time management is a **long game** because you probably want to enjoy a long, calm and healthy life.
 
-It's a [marathon](https://en.wikipedia.org/wiki/Marathon), not a [sprint](https://en.wikipedia.org/wiki/Sprint_(running)) -- you're supposed to last a long time. That's why I see time management as an [infinite game](https://en.wikipedia.org/wiki/Finite_and_Infinite_Games). It's not about winning quickly, it's about getting the maximum playing time and continuing to play. Even if you lose sometimes, it shouldn't matter over the course of 50+ years (hopefully). It's often hard to resist the urge to speed things up just to get them done… but doing things too quickly and haphazardly often leads to inferior results that hurt us in the long run.
+It's a [marathon](https://en.wikipedia.org/wiki/Marathon), not a [sprint](https://en.wikipedia.org/wiki/Sprint_(running)) – you're supposed to last a long time. That's why I see time management as an [infinite game](https://en.wikipedia.org/wiki/Finite_and_Infinite_Games). It's not about winning quickly, it's about getting the maximum playing time and continuing to play. Even if you lose sometimes, it shouldn't matter over the course of 50+ years (hopefully). It's often hard to resist the urge to speed things up just to get them done… but doing things too quickly and haphazardly often leads to inferior results that hurt us in the long run.
 
 The way I see it, it's about achieving a good synergy between work and personal life, not mediating a constant battle between the two. Without going into the details of the work/life struggle, I can give a few specific examples of things that take time (but that I really enjoy doing).
 
 #### 🌱 &nbsp; Personal life
-  
+
   - Resting alone, learning, reading
   - Chilling at home, playing video games, handicrafts around the house
   - Meeting friends (and some family), movies, restaurants
@@ -47,7 +47,7 @@ The way I see it, it's about achieving a good synergy between work and personal 
   - Attending/speaking at tech conferences, organizing meetups, open-source projects
   - … and other things I can't think of
 
-The only problem is… I want it all, every week. Okay, maybe every two weeks will do. 😅
+The only problem is that I want it all, every week (or so).
 
 #### 🚒 &nbsp; Being overwhelmed
 
@@ -58,14 +58,14 @@ I've certainly suffered from being overwhelmed by the list of things I need to d
   - General negativity and mistrust, panic attacks, heavy breathing
   - Neck/back pain, insomnia, irritable bowel syndrome, impaired immune system
 
-**I'm not your doctor.** _(and see the disclaimers again)_  
-If you suffer from burnout or feel overwhelmed, do your own research or talk to a specialist.
+**I'm not a doctor.**  
+If you're dealing with burnout or sustained overwhelm, please talk to a qualified specialist.
 
 ##### <font color="#F88">But back to the main point…</font>
 
 Is it **too much to ask** to have time for all your important things?
 
-To be clear, nothing about time management is truly perfect, and I often fail to follow my own "rules". But I stick to them most of the time, and I'm here to tell you that **time management is possible** and that I usually do _almost_ all the things I mentioned _almost_ every week. Or 2 weeks! 😅
+You know, no time management system is perfect, and I regularly break my own "rules". Still, I stick to them most of the time, and **it does work**: I usually fit in _almost_ everything on both lists _almost_ every week. Or at least every two.
 
 Recommendations about what to focus on and how to achieve a good work-life balance:
 

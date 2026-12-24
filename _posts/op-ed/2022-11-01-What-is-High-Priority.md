@@ -19,17 +19,13 @@ This post is just one part of my [Time Management](/2022/11/01/Time-is-of-the-Es
 
 #### 🎯 &nbsp; About goals…
 
-More controversial opinions: ✅
+There are three principles I rely on when setting goals for myself and my teams:
 
-There are a few things I consider when setting goals for myself and my organization[s]:
+1. The _more responsibility_ I carry for outcomes, the _fewer_ decisions I should be making – so those choices need to be good ones.
+1. There are many ways to do something well, often _without_ following every _known/proven step_. Skip unnecessary steps when you can.
+1. I've become _brutally honest_ with myself about capacity and time commitments, to the point of declining roughly 90% of my own ideas and incoming requests. Being transparent and saying no early is healthy.
 
-1. The _more responsibility_ I bear for my decisions, the _less_ often I have to make decisions. Make sure those choices are good 
-2. I can do things right in many different ways, often _without_ going through the _known/proven steps_. Skip steps when possible 
-3. I've become _brutally honest_ with myself about my capacity and time commitment. This is to the point that I _give up_ on most (90%) of my ideas and external requests. This is good, be transparent and reject things
-
-**What do you disagree with the most?!**
-
-Either way, I think I can justify most of the things I just wrote, even though my framework isn't great. 😄 But it's a good starting point if we're looking for a reliable algorithm to prioritize tasks, I think.
+You may disagree with one or more of these, and no prioritization framework is perfect. Still, these principles are a solid starting point if we're looking for a reliable way to prioritize work.
 
 So what are we looking for?
 
@@ -60,52 +56,53 @@ There's nothing more impactful or urgent than these things. If it's a problem, i
 **3. Not Urgent, but Impactful**: "Put on the Radar"  
 You know this will have a big impact, but you're not ready for it. You don't know where the market will go, how technology will evolve, who'll block you or unblock you… but you know for sure that it's going to be a big deal. Some examples that come to mind are: try a new programming paradigm (reactive and functional programming), try a new monitoring tool (ELK stack and Prometheus/Grafana), cross-platform technology, etc.
 
-**4. _Not_ Urgent and _Not_ Influential**: "Decline!"  
-Nothing and no one is forcing you to act quickly. The impact isn't clear, or it's clear that the impact is small. Some examples that come to mind are: Adding or removing an app component that's not been analytically captured or analyzed in user research (i.e., the impact is unclear), adding or changing a feature for the sake of change (i.e., the impact is potentially negative), refactoring a rarely used system or service (i.e., the impact is minimal), etc. So the point isn't that this shouldn't be done at some point… it should… it just doesn't have enough impact compared to other things on the table.
+**4. _Not_ Urgent and _Not_ Impactful**: "Decline!"  
+Nothing and no one is forcing you to act quickly. The impact isn't clear, or it's clear that the impact is small. Some examples that come to mind are: adding or removing an app component that's not been analytically captured or analyzed in user research (i.e., the impact is unclear), adding or changing a feature for the sake of change (i.e., the impact is potentially negative), refactoring a rarely used system or service (i.e., the impact is minimal), etc. So the point isn't that this shouldn't be done at some point… it should… it just doesn't have enough impact compared to other things on the table.
+
+---
 
 #### 🙊 &nbsp; Audience questions
 
-**<font color="#F88">—</font> What would you do if you couldn't make your own decisions about priorities?**  
-_(you ask)_
+**<font color="#F88">Q:</font> What would you do if you couldn't make your own decisions about priorities?**
 
 I don't make those decisions on my own anyway. And, of course, I don't always apply this basic framework to everything. It's just a good **starting point** for setting the right priorities, if you're willing to be honest with yourself and aware of your environment. I still ask my colleagues for feedback, talk to the teams I work with, interview stakeholders, cost center managers, product leads… and finally get everyone's input before I make a decision.
 
-It's always good to have data at hand, because without data it's hard to argue with people holding more "power" than you. In my personal life, I do more or less the same thing - my wife is my main sparing partner, so it's not a solo effort here either.
+It's always good to have data at hand, because without data it's hard to argue with people holding more "power" than you. In my personal life, I do more or less the same thing – my wife is my main sparring partner, so it's not a solo effort here either.
 
 💭 &nbsp; Reminder: _Progress is impossible without change, and change is impossible without someone driving it_.
 
-**<font color="#F88">—</font> What if I have too many things in one of the categories?**
+**<font color="#F88">Q:</font> What if I have too many things in one of the categories?**
 
 Well, I usually just focus on the first two categories. If there's too much going on in one of the first two categories, I apply the same prioritization process within the crowded category.
 
 💭 &nbsp; Reminder: _When everything is important, nothing is important_.
 
-**<font color="#F88">—</font> How do you know if you have time for something?**  
-**<font color="#F88">—</font> How do you justify _not_ doing everything that comes your way?**
+**<font color="#F88">Q:</font> How do you know if you have time for something?**  
+**<font color="#F88">Q:</font> How do you justify _not_ doing everything that comes your way?**
 
 I plan getting things done backwards, even though I realize I can't plan for all the tiny details. But most things can be planned backwards, because with enough experience it's possible to anticipate and react to problems before they occur.
 
 **What does this mean in practice?**  
 Imaginary example. Let's say we're working on user proximity detection and reporting with GPS from your app, trying to detect clusters of users. We're now at **November 1**, but let's assume we want to complete this initiative before the end of January.
 
-Starting backwards from **February 1** (with imaginary dates, estimates, and milestones): 
+Starting backwards from **February 1** (with imaginary dates, estimates, and milestones):
 
-  - **Jan 31**: Impact analysis ready in BI 
-  - **Jan 15**: Clients rollout complete 
-  - **Jan 02**: Clients rollout started 
+  - **Jan 31**: Impact analysis ready in BI
+  - **Jan 15**: Clients rollout complete
+  - **Jan 02**: Clients rollout started
   - **Jan 01**: Backend big bang rollout completed
-  - **Dec 24**: Development work completed and waiting for release 
+  - **Dec 24**: Development work completed and waiting for release
   - **Dec 10**: Code freeze due to upcoming holidays
   - **Dec 02**: Development work begins
   - **Dec 01**: Legal, security and privacy teams approve changes (GDPR, CCPA, LGPD)
-  - **Nov 15**: UI/Design is complete and engineers approved
+  - **Nov 15**: UI/Design is complete and approved by engineering
   - **Nov 02**: UI/Design work started
-  - **Nov 01**: UX work complete and UI/Design work started
+  - **Nov 01**: UX work complete and handed off to UI/Design
 
 It appears that there's no (or little) time for:
 
   - Competitor and market analysis
-  - Product research and feedbacks
+  - Product research and feedback
   - User research and interviews
   - Stakeholder feedback and approval
   - Assignment of data and cost centers
@@ -122,7 +119,7 @@ Thanks to this process, I can communicate planning issues clearly and transparen
 
 💭 &nbsp; Reminder: _Optimize to get a few things right instead of optimizing to look busy_.
 
-**<font color="#F88">—</font> If your team had a 5-year roadmap, what would you do?**
+**<font color="#F88">Q:</font> If your team had a 5-year roadmap, what would you do?**
 
 This is a tough question. A long roadmap is basically a long-term product commitment, and that's a good thing for a product. Unfortunately, anything long tends to accumulate risk over time, and Agile/Lean organizations are generally better at risk management. I am referring to the good old Agile risk management chart.
 
@@ -154,7 +151,7 @@ The best read on this so far:
 
 This goes hand in hand with the basic framework I described above. Again, engineering resources don't just simply grow when you need them, so it's not possible to make up engineering time that doesn't exist. That's why I think it's very important that people in the environment understand the constraints of each team member… to be clear, I have limited time to work, limited team resources, and a pretty fixed schedule. This framework ensures that I finish my work on time (or almost on time), which in turn guarantees that I have time for a life outside of work as well.
 
-I'm a firm believer that all requests, inquiries, and questions (personal or professional) deserve a response -- at least to communicate that I'm busy. It takes almost no time to reply _"I'm busy right now, let me get back to you later"_, so I try to at least do that whenever possible. But if I'm having a really busy day, I'll set my [Slack status to busy](https://slack.com/help/articles/214908388-Pause-your-Slack-notifications) -- then the messages often don't come at all, because people immediately see that I'm busy.
+I'm a firm believer that all requests, inquiries, and questions (personal or professional) deserve a response – even if it's just to say I'm busy. It takes almost no time to reply _"I'm busy right now, let me get back to you later"_, so I try to do at least that whenever possible. On really busy days, I'll set my [Slack status to busy](https://slack.com/help/articles/214908388-Pause-your-Slack-notifications), which often stops incoming messages before they start because people can see my availability up front.
 
 {:refdef: style="text-align: center;"}
 ![Slack Profile](/images/posts/time-management-slack-profile.png)

@@ -27,13 +27,13 @@ Remember the Google Inbox app? Back in 2015, it was new, fresh, clean and bold�
 {: refdef}
 
 Anyway, **Inbox** was perfect for me. It gave me a clear sense of what I still needed to do, and I was able to start my new Inbox experience by simply archiving everything I'd ever done!
-**One pro-tip**: You can still [archive all messages in Gmail](https://www.alphr.com/archive-all-emails-gmail/), just not as easily.
+**One tip**: You can still [archive all messages in Gmail](https://www.alphr.com/archive-all-emails-gmail/), just not as easily.
 
 #### 🤔 &nbsp; What was so good about Inbox?
 
 The effect of clicking **"Done"**. I personally find it very satisfying to get things done and get them out of my sight. Does it matter how big the piece of work was? No, not at all. Even when archiving spam messages, clicking the "Done" button is very satisfying.
 
-Which brings me to the topic of archiving email. **IN MY OPINION** there's really no reason not to archive emails (in Gmail, that basically just means moving them to the _All Mail_ folder). The emails aren't deleted, they're just in the archive -- you can still search them, you can still go through them chronologically if you want, you can still delete them, categorize them and mark them as spam or reply to them. I assume Google compresses the archive under the hood, but that's where the differences between your inbox folder and your archive end.
+Which brings me to the topic of archiving email. In my opinion, there's really no reason not to archive emails (in Gmail, that basically just means moving them to the _All Mail_ folder). The emails aren't deleted, they're just in the archive – you can still search them, browse them chronologically, delete them, categorize them, mark them as spam, or reply to them. I assume Google compresses the archive under the hood, but that's where the differences between your inbox folder and your archive end.
 
 So <font color="#F88">what's the big deal</font> then?
 
@@ -53,11 +53,11 @@ If all your emails are in the archive, your inbox is **empty**. If you work to t
 
 #### ⏰ &nbsp; Decluttering and snoozing
 
-Now if you think that Inbox Zero is a fetish or that it's just about the satisfaction of clicking "done", I have to disagree -- it's about organizing work without having to use TODO lists like Todoist, Trello, Tasks and others. And it's not even just about the inbox or emails. This applies to all things, everywhere. Getting your TODO list to zero is the ultimate goal! To better understand what I'm referring to, check out the rest of the posts in my Time Management series.
+If you think Inbox Zero is just an obsession with tidiness or the satisfaction of clicking "done", I'd disagree – it's about organizing work without needing separate TODO lists like Todoist, Trello, or Tasks. And it isn't limited to email; the same approach applies across your other work channels. Keeping your active queue at zero is the real goal. For the broader context, check out the other posts in this Time Management series.
 
 ##### Filters
 
-The first thing you should do is unsubscribe from all newsletters. There's a link in the footer of the email that asks you to secretly unsubscribe. However, there are things you can't unsubscribe from -- for such cases I use **email filters**. They're now available in most email clients and with most email providers; see an example below.
+A good first step is unsubscribing from newsletters you don't actually read; most hide an unsubscribe link somewhere in the footer. For messages you can't unsubscribe from, I use **email filters**. They're available in most email clients and with most email providers; see an example below.
 
 {:refdef: style="text-align: center;"}
 ![Filtering Emails](/images/posts/time-management-gmail-filters.png)
@@ -66,30 +66,30 @@ The first thing you should do is unsubscribe from all newsletters. There's a lin
 
 ##### Snoozing
 
-If I don't have enough time (or I'm not motivated enough) to get things done, I've made it a rule to **decide immediately <font color="#F88">if</font>** and **<font color="#F88">when</font>** I'll get back to them. Building on the other ideas in this series… I'm usually quite honest with myself about my existing commitments and am likely to decline new tasks. In those cases, I communicate it immediately and **archive** the email. Sometimes, however, I plan to come back to things -- and then I **<font color="#F88">snooze</font>** things for later. The simplest example of this is when I'm at the store (which takes less than 2 hours) and I can therefore delay responding for 2 hours. Most communication tools these days have the snooze feature built in, so I use it.
+If I don't have enough time (or I'm not motivated enough) to get things done, I've made it a rule to **decide immediately <font color="#F88">if</font>** and **<font color="#F88">when</font>** I'll get back to them. Building on the other ideas in this series… I'm usually quite honest with myself about my existing commitments and am likely to decline new tasks. In those cases, I communicate it immediately and **archive** the email. Sometimes, however, I plan to come back to them, so I **<font color="#F88">snooze</font>** them for later. The simplest example of this is when I'm at the store (which takes less than 2 hours) and I can delay responding for 2 hours. Most communication tools these days have snoozing built in, so I use it.
 
 {:refdef: style="text-align: center;"}
 ![Android Snooze](/images/posts/time-management-android-snooze.png)
-*Pro-tip: Snooze notifications from any app*
+*Tip: Snooze notifications from any app*
 {: refdef}
 
-My main argument here is to use the snooze feature instead of keeping things in the inbox, because the latter turns the inbox into a **black hole backlog**. Just get rid of things if you don't want to do them right away or at all. And yes, I apply the same policy to all my chats, messengers, emails and other communications, whether professional or personal -- all of it is at inbox zero.
+My main argument here is to use snoozing instead of leaving items sitting in the inbox, because the latter turns your inbox into a **black hole backlog**. Clear out anything you don't intend to act on right away or at all. And yes, I apply the same policy across all my chats, messengers, emails, and other channels, both professional and personal – all of it stays at inbox zero.
 
 ##### SARA and Touch it once
 
-The biggest decluttering hack I use is the **<font color="#F88">SARA</font>** policy.  
+The most useful decluttering rule I use is the **<font color="#F88">SARA</font>** policy.  
 SARA stands for:
 
-  - **<font color="#F88">S</font>nooze** -- Only if there's a better time in the future to get it done
-  - **<font color="#F88">A</font>sk for Help** -- It's important to do it now, but I don't have time. Someone can help
-  - **<font color="#F88">R</font>eject** -- There's no good time in the near future to get it done
-  - **<font color="#F88">A</font>ct** -- Get it done immediately
+  - **<font color="#F88">S</font>nooze** – Only if there's a better time in the future to get it done
+  - **<font color="#F88">A</font>sk for Help** – It's important to do it now, but I don't have time and someone else can help
+  - **<font color="#F88">R</font>eject** – There's no good time in the near future to get it done
+  - **<font color="#F88">A</font>ct** – Get it done immediately
 
-I just made that up. But I really do one of those four actions on every incoming task, everywhere.
+I made that acronym up, of course, but I really do apply one of those four actions to **every** incoming task, everywhere.
 
-For everything else, I refer to the prioritization framework described elsewhere in this series. My most important principle is that I really tackle things as they come in, and only <font color="#F88">tackle them once</font>. I want them to disappear from my inbox. Most responses from me will be quick, but the other side may get stuck -- I try to anticipate such cases and don't click "Send and Archive", but **"Send and Snooze"** instead -- to remind me of the follow-up.
+For everything else, I rely on the prioritization framework described earlier in this series. My most important principle is to handle things as they come in and only <font color="#F88">tackle them once</font>, so they leave my inbox right away. Most of my replies are quick, though the other side can still get stuck. When I anticipate that, I skip "Send and Archive" and use **"Send and Snooze"** instead so I'm reminded to follow up.
 
-To "snooze" things in real life, I put things in front of me. Literally. For example, I put a letter I need to send on the door handle, or put the trash in the middle of the room… Going back to the same principle -- don't put anything on hold indefinitely; do it now, give it to someone else, postpone it to a specific time, or reject it.
+To "snooze" things in real life, I put them right in front of me. Literally. For example, I hang a letter I need to mail on the door handle, or set the trash bag in the middle of the room. It's the same principle: don't put anything on hold indefinitely; do it now, hand it to someone else, schedule it for a specific time, or decline it.
 
 {:refdef: style="text-align: center;"}
 ![Zero](/images/posts/time-management-zero.png)
@@ -99,9 +99,9 @@ To "snooze" things in real life, I put things in front of me. Literally. For exa
 
 ## Software helps
 
-As you've seen so far, it's hard to clean up your work inbox, especially if you only have one (black hole) backlog… but luckily, there are plenty of software tools to help you organize. For my personal life, there's not much team or process selection -- it's mostly chaos and we're just supposed to adapt. 😅
+As you've seen so far, it's hard to clean up your work inbox, especially if you only have one (black hole) backlog… but luckily, there are plenty of software tools to help you organize. For my personal life, there isn't much choice of team or process – it's mostly chaos and you just adapt.
 
-Buy at work, I like to work in <font color="#F88">agile</font> and <font color="#F88">lean</font> teams. And by that I don't mean obsessively or blindly following agile implementations like Scrum or Kanban. To be clear: I've worked in well-organized Scrum and Kanban teams, but that's not what I mean when I say "agile" and "lean" here. I'm mainly referring to the dynamic nature of such organizations… and this can be achieved through Scrum or Kanban (but doesn't have to be).
+But at work, I like to work in <font color="#F88">agile</font> and <font color="#F88">lean</font> teams. And by that I don't mean obsessively or blindly following agile implementations like Scrum or Kanban. To be clear: I've worked in well-organized Scrum and Kanban teams, but that's not what I mean when I say "agile" and "lean" here. I'm mainly referring to the dynamic nature of such organizations… and this can be achieved through Scrum or Kanban (but doesn't have to be).
 
 Let's briefly remind ourselves again what each term means.
 
@@ -124,7 +124,7 @@ Let's briefly remind ourselves again what each term means.
 
 #### 📝 &nbsp; Organizational tools
 
-In no particular order, I'll list some of the tools that most agile teams use today. To be clear, not all of these tools are useful and not all of them promote the agile/lean mindset. In fact, I believe some of the tools promote slowness and a less dynamic work style (e.g. JIRA). Behind others are simply decadent organizations that apply dark usability patterns to get you to use their tools (e.g. Microsoft Teams, Facebook Workplace). But most of them made it to my list because of their general popularity.
+In no particular order, here are some of the tools agile teams commonly use. To be clear, not all of them are great, and not all of them encourage an agile or lean mindset. Some tend to introduce process overhead and slow teams down (e.g. Jira), while others thrive primarily on enterprise bundling and lock-in rather than strong product ergonomics (e.g. Microsoft Teams, Facebook Workplace). Most are included here simply because they're widely adopted.
 
 ##### Work-in-progress Tracking
 
@@ -153,18 +153,18 @@ In no particular order, I'll list some of the tools that most agile teams use to
   - [Discord ⤴️](https://discord.com/blog/app-directory-is-here-mods-and-admins) &nbsp; _(always-on voice chat)_
   - [Mattermost ⤴️](https://mattermost.com/marketplace/) &nbsp; _(open-source, self-hosted alternative to Slack)_
   - [Telegram ⤴️](https://core.telegram.org/bots) &nbsp; _(as a weird work chat alternative, automated through bots)_
-  - <font color="#333">Microsoft Teams (I'm not going to)</font>
+  - <font color="#333">Microsoft Teams (I'm not going to help)</font>
 
 ##### <font color="#F88">Raycast</font> &nbsp; ⚡️
 
-**[Raycast](https://www.raycast.com)** gets a special mention, even though I've already mentioned it in my post on _[How to prepare a Mac for Engineering work ⤴️](/2020/03/23/Preparing-Mac-Engineering)_. This tool replaces Spotlight on a Mac. It closes so many items from my work queue with just 2-3 keystrokes, it's crazy. Clipboard Managers, Google Translate, Homebrew, Spotify, formatters, encoders/decoders and many other tools are available as plugin downloads from their store.
+**[Raycast](https://www.raycast.com)** gets a special mention, even though I've already written about it in _[How to prepare a Mac for Engineering work ⤴️](/2020/03/23/Preparing-Mac-Engineering)_. It replaces Spotlight on macOS and clears a surprising number of small items from my queue in just 2–3 keystrokes. Clipboard managers, Google Translate, Homebrew, Spotify, formatters, encoders/decoders, and many other tools are available as plugins from its store.
 
 {:refdef: style="text-align: center;"}
 ![Raycast Calendar](/images/posts/time-management-raycast-meetings.png)
 *Calendar integration, one of my absolute favorites*
 {: refdef}
 
-When I organize my personal life, I add my work account as an invitee to all reminders and calendar appointments (doctor, embassy, cinema, etc.). I have such invitations automatically cloned into our family calendar, so that my wife can "benefit" (she says: 🙄) from my organizational skills too -- that's how I don't miss anything and am always informed about personal and work events. It's all neatly integrated into Raycast and just a couple of keystrokes away!
+When I organize my personal life, I add my work account as an invitee to all reminders and calendar appointments (doctor, embassy, cinema, etc.). I also have those invitations automatically cloned into our family calendar so my wife can "benefit" (her eyes definitely roll at this) from my organizational habits too, and nothing falls through the cracks between personal and work schedules. It's all neatly integrated into Raycast and just a couple of keystrokes away.
 
 Here's my stat sheet for the last half of this year:
 
@@ -175,7 +175,7 @@ Here's my stat sheet for the last half of this year:
 
 ##### Automation &nbsp; 🤖
 
-Any engineer will tell you -- if you can automate something, invest time to automate it. The only thing you can do better is to remove it! 😅
+Any engineer will tell you: if you can automate something repetitive, invest the time to automate it. The only thing better is eliminating it altogether.
 
 > Never spend 10 minutes doing something manually when you can spend 3 days automating it!
 >
@@ -183,7 +183,7 @@ Any engineer will tell you -- if you can automate something, invest time to auto
 
 When we talk about automation, there are a lot of things you can do. At this point, I'd like to give a shout out to our friendly Slack bot, `GO`, who helps us with so many things around [CI/CD](https://about.gitlab.com/topics/ci-cd/) and process automation. Getting rid of tasks, remember? You'll have to write this code yourself, of course, but maybe you also have someone like [Tushar](https://www.linkedin.com/in/tushar-nallan) who's willing to spend a lot of time on it to get it done right!
 
-Here are some examples of what GO does for us.  
+Here are some examples of what GO does for us at work.  
 _(note: it's mostly about process automation)_
 
 {:refdef: style="text-align: center;"}
@@ -208,17 +208,17 @@ When this stuff is coming in a bot message, it allows cross-posting and addition
 
 #### 📅 &nbsp; About meetings…
 
-It's rough and meetings can be a huge productivity killer. The best meeting is **no meeting**. And by that I don't mean you turn down meeting invitations for no reason -- I mean you weigh whether or not you really need a meeting. Maybe you can delegate it to someone, maybe you don't have an agenda, maybe you don't have topics to discuss, or maybe it can be a chat message… then it's okay to skip it. Meetings without a clear agenda (in the title or description) shouldn't happen anyway, because it's impossible to prepare for them, and therefore much of the meeting is spent learning about the context -- rather than problem solving.
+Meetings can easily become one of the biggest drains on focus. Often, the best meeting is **no meeting**. By that, I don't mean declining invitations arbitrarily – I mean weighing whether a synchronous meeting is actually needed. If you can delegate it, if there's no clear agenda, or if it's better handled asynchronously in chat, it's reasonable to skip it. Meetings without a clear agenda (in the title or description) shouldn't happen anyway: without context ahead of time, nobody can prepare, and half the session gets spent catching up instead of solving the problem.
 
-To reduce the number of meetings in a day, I use Google Calendar's **[Focus Time](https://support.google.com/calendar/answer/11190973)** and reduce my **[Interviewing Schedule](https://support.google.com/calendar/answer/10729749)** availability. At the same time, my **[Work Hours](https://support.google.com/calendar/answer/7638168?co=GENIE.Platform%3DDesktop&hl=en)** are also always enabled so I don't get meetings after a certain time of day. My lunch break is also scheduled every day. This setting automatically rejects so many meetings that I'm worried to give the exact number here. 😅
+To reduce the number of meetings in a day, I use Google Calendar's **[Focus Time](https://support.google.com/calendar/answer/11190973)** and limit my **[Interviewing Schedule](https://support.google.com/calendar/answer/10729749)** availability. At the same time, my **[Work Hours](https://support.google.com/calendar/answer/7638168?co=GENIE.Platform%3DDesktop&hl=en)** are always enabled so meetings aren't booked after a certain hour, and my lunch break is blocked every day. This setup automatically declines more meetings than I'd comfortably admit here.
 
 ##### Aligning team schedules
 
-Other than that, all the teams I work with have a **Meeting-free day** and an **"Agile day"**. The former is pretty self-explanatory -- a clear blocker in the calendar for the whole team, throughout the day -- while the latter is something we've come to after experimentation. For our Agile day, we try to do all agile ceremonies except the daily standups on a single day, for example every other Monday. This involves meetings like product grooming, tech refinement, retrospective, roadmap and cost risk reviews, etc. Having a dedicated Agile day ensures that engineers have few interruptions during the week and still have all the ceremonies that ensure a steady flow of high quality work.
+Other than that, all the teams I work with have a **Meeting-free day** and an **"Agile day"**. The former is self-explanatory (a full-day calendar block for the whole team), while the latter came out of experimentation. For our Agile/Team day, we group all agile ceremonies onto a single day, for example every Tuesday. This covers product refinements, tech refinements, retrospectives, roadmap and cost risk reviews, and similar sessions. Having a dedicated Agile day gives engineers long stretches of uninterrupted time during the rest of the week while preserving the ceremonies that keep work flowing at high quality.
 
 ##### Going the extra mile
 
-I invite all participants and **heavily** <font color="#8F8">color</font> <font color="#AAF">code</font> my calendar, both for my personal and work calendar. If it's not on the calendar, it doesn't happen. This may seem like too much, but it really helps me prioritize and plan my days. Check it out:
+I invite all participants and **heavily** <font color="#8F8">color</font> <font color="#AAF">code</font> my calendar, both for my personal and work calendar. If it's not on the calendar, it doesn't happen. This may seem like too much, but it really helps me prioritize and plan my days. See:
 
 {:refdef: style="text-align: center;"}
 ![Calendar](/images/posts/time-management-calendar-grouped.png)
@@ -241,19 +241,19 @@ And since time is usually at a premium, it's best to schedule a set time on your
 
 ## In conclusion…
 
-> Mastering something is not about doing 4000 things -- it’s about doing 12 things 4000 times
+> Mastering something is not about doing 4000 things – it's about doing 12 things 4000 times
 >
 > <cite>[Chet Holmes](https://www.chetholmes.com/about-us/)</cite>
 
-And I think that's quite right. I think the overall theme of this post is to give some tips on how to reduce the burden as much as possible by thoughtfully organizing TODO lists, and how to get rid of tasks as quickly as possible. Focus on what matters, on those 12 things.
+That rings true to me. The overarching goal of this post is to reduce overhead by keeping your queues lean and clearing routine work quickly, so your attention stays on what actually matters – those 12 things.
 
-But, ironically, **the more you work on automating and getting rid of tasks quickly, the less visible your work becomes**. 😬
+Ironically, though, **the better you get at automating and clearing tasks quickly, the less visible your work becomes**.
 
-That's pretty annoying if you're trying to showcase your accomplishments and/or share knowledge -- and it's one of the reasons I'm writing this article. I've already mentioned in other parts of my Time Management series how I track and share my work (a separate Discovery board, etc.)… so below you'll find some really nice resources that have helped me put things in perspective.
+That creates a real challenge when you want to share context or demonstrate impact, and it's one of the reasons I wrote this series. Earlier posts cover a few ways I keep important work visible (like a dedicated Discovery board), and below are two books that helped me put this trade-off in perspective.
 
 Recommended reading on these topics:
 
-  - 🎧📱📚 &nbsp; [The Ultimate Sales Machine](https://www.amazon.com/The-Ultimate-Sales-Machine-audiobook/dp/B000VRA0ZW) _(by the guy from the quote above)_
+  - 🎧📱📚 &nbsp; [The Ultimate Sales Machine](https://www.amazon.com/The-Ultimate-Sales-Machine-audiobook/dp/B000VRA0ZW) _(by Chet Holmes, quoted above)_
   - 🎧📱📚 &nbsp; [Making Work Visible](https://www.amazon.com/Making-Work-Visible-Exposing-Optimize/dp/B07776XY3D)
 
 {:refdef: style="text-align: center;"}

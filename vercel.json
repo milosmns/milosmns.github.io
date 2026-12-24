@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/2023/06/01/Transparency-has-become-a-buzzword",
+      "destination": "/2023/06/01/The-Illusion-of-Transparency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2023/06/01/Transparency-has-become-a-buzzword/",
+      "destination": "/2023/06/01/The-Illusion-of-Transparency/",
+      "statusCode": 301
+    }
+  ]
+}
